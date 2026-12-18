@@ -1,0 +1,14 @@
+[
+  {
+    "id": "example-history-1",
+    "file": "example_book.txt",
+    "title": "Replace with the book title",
+    "author": "Replace with the author name",
+    "edition": "Publisher and year of the edition you own",
+    "lang": "ar",
+    "era": "Rashidun",
+    "tradition": "sunni",
+    "kind": "classical-history",
+    "verified": false
+  }
+]

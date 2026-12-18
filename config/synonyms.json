@@ -1,0 +1,33 @@
+{
+  "groups": [
+    ["maghrib", "sunset prayer", "مغرب", "صلاة المغرب"],
+    ["prayer", "pray", "salah", "salat", "صلاة", "الصلاة"],
+    ["ablution", "wudu", "wudhu", "وضوء", "الوضوء", "طهارة"],
+    ["malik", "malik ibn anas", "imam malik", "muwatta", "موطأ", "مالك", "الموطأ"],
+    ["umar", "omar", "umar ibn al-khattab", "عمر", "عمر بن الخطاب"],
+    ["abu bakr", "abu bakr al-siddiq", "أبو بكر", "ابو بكر"],
+    ["uthman", "uthman ibn affan", "عثمان", "عثمان بن عفان"],
+    ["ali", "ali ibn abi talib", "علي", "علي بن أبي طالب"],
+    ["hijra", "migration", "هجرة", "الهجرة"],
+    ["quran", "koran", "qur'an", "قرآن", "القرآن"],
+    ["hadith", "hadiths", "حديث", "الحديث", "أحاديث"],
+    ["bukhari", "al-bukhari", "البخاري"],
+    ["tirmidhi", "tirmizi", "الترمذي", "ترمذي"],
+    ["abu dawud", "abu dawood", "sunan abu dawud", "أبو داود"],
+    ["hajj", "pilgrimage", "حج", "الحج"],
+    ["zakat", "alms", "زكاة", "الزكاة"],
+    ["fasting", "fast", "sawm", "صيام", "الصيام"],
+    ["mosque", "masjid", "مسجد", "المسجد"],
+    ["companion", "companions", "sahaba", "صحابي", "الصحابة"],
+    ["prophet", "messenger", "muhammad", "النبي", "محمد", "رسول"],
+    ["revelation", "wahy", "الوحي", "وحي"],
+    ["hira", "cave of hira", "غار حراء", "حراء"],
+    ["badr", "battle of badr", "بدر", "غزوة بدر"],
+    ["caliph", "caliphate", "khalifa", "خليفة", "الخلفاء", "الخليفة"],
+    ["friday", "jumuah", "جمعة", "الجمعة"],
+    ["supplication", "dua", "دعاء", "الدعاء"],
+    ["ramadan", "رمضان"],
+    ["sunnah", "sunna", "سنة", "السنة"],
+    ["waraqa", "ورقة", "ورقة بن نوفل"]
+  ]
+}

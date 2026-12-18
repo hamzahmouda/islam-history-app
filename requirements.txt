@@ -1,0 +1,10 @@
+flask>=3.0
+python-dotenv>=1.0
+# Free local AI model: install Ollama separately from https://ollama.com (see COMMANDS.md)
+# Optional semantic search (free, large download ~2 GB). Uncomment, then run:
+# sentence-transformers>=3.0
+# numpy
+# Optional paid Anthropic backend (not needed for the free setup):
+# anthropic>=0.40
+# Only for PDF sources in data/sources (see COMMANDS.md):
+# pypdf>=4.0

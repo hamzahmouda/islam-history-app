@@ -1,0 +1,18 @@
+COMPLETE PROJECT - use this as a NEW folder (do not paste into the old one)
+
+1. Extract this zip to a new folder, e.g. C:\Users\hhmouda\Downloads\islam-history-app-v4
+2. Copy your 5 PDF books into data\sources\
+   (Sahih_Bukhari.pdf, Shamaail-e-Tirmidhi.pdf, Sunan_Abu_Dawud.pdf,
+    Muwatta_of_imam_malik.pdf, Quranpdfhub-English-Translation.pdf)
+3. Open the folder in PyCharm, then in the terminal:
+     python -m venv .venv .venv\Scripts\activate
+     python -m pip install -r requirements.txt
+     python -m pip install pypdf
+     python ingest.py        (should report about 13,300 passages)
+     python app.py
+4. Browser: http://127.0.0.1:5000/api/health
+   Expected: "llm_backend": "ollama", "documents": about 13300
+5. Browser: http://127.0.0.1:5000  -> ask: What is the rule about praying the Maghrib?
+
+If the health page still shows "llm_configured" or 11 documents, an old server is still
+running on port 5000. Close every terminal, then restart with python app.py.

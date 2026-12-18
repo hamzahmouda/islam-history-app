@@ -1,0 +1,17 @@
+[
+  {"id": "bukhari", "file": "Sahih_Bukhari.pdf", "title": "Sahih al-Bukhari",
+   "author": "Imam Muhammad ibn Isma'il al-Bukhari", "edition": "English edition, as in the file",
+   "lang": "en", "tradition": "sunni", "kind": "hadith", "verified": false},
+  {"id": "tirmidhi-shamail", "file": "Shamaail-e-Tirmidhi.pdf", "title": "Shamaail-e-Tirmidhi (Characteristics of the Prophet)",
+   "author": "Imam al-Tirmidhi", "edition": "English edition, as in the file",
+   "lang": "en", "tradition": "sunni", "kind": "hadith", "verified": false},
+  {"id": "abu-dawud", "file": "Sunan_Abu_Dawud.pdf", "title": "Sunan Abu Dawud",
+   "author": "Imam Abu Dawud al-Sijistani", "edition": "English edition, as in the file",
+   "lang": "en", "tradition": "sunni", "kind": "hadith", "verified": false},
+  {"id": "muwatta-malik", "file": "Muwatta_of_imam_malik.pdf", "title": "Muwatta of Imam Malik",
+   "author": "Imam Malik ibn Anas", "edition": "English edition, as in the file",
+   "lang": "en", "tradition": "sunni", "kind": "hadith", "verified": false},
+  {"id": "quran-en", "file": "Quranpdfhub-English-Translation.pdf", "title": "The Holy Quran (English translation)",
+   "author": "Translator as stated in the file", "edition": "Quranpdfhub online edition",
+   "lang": "en", "tradition": "shared", "kind": "primary", "verified": false}
+]
