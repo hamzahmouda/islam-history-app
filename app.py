@@ -1,6 +1,8 @@
 """Flask entry point: page, timeline, period books, book upload and the question endpoint."""
 import json
 import logging
+import re
+from functools import lru_cache
 import os
 import re
 import threading
@@ -15,7 +17,7 @@ from werkzeug.utils import secure_filename
 
 import ingest
 from llm import LLMUnavailable, backend_name, generate_answer, rewrite_query
-from rag import Retriever, expand_tokens, load_corpus_dir, tokenize
+from rag import Retriever, expand_tokens, load_corpus_dir, normalize, tokenize
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -47,6 +49,69 @@ app.config["MAX_CONTENT_LENGTH"] = 200 * 1024 * 1024
 INDEX_LOCK = threading.Lock()
 CORPUS = load_corpus_dir(BASE_DIR / "corpus")
 RETRIEVER = Retriever(CORPUS, use_embeddings=os.getenv("USE_EMBEDDINGS") == "1")
+LIBRARY_VERSION = 0
+
+PEOPLE = {p["id"]: p for p in json.loads((BASE_DIR / "config" / "people.json").read_text(encoding="utf-8"))["people"]}
+
+
+def _var_pattern(variants):
+    pats = sorted({normalize(v) for v in variants}, key=len, reverse=True)
+    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(x) for x in pats) + r")(?!\w)")
+
+
+PERSON_RE = {pid: _var_pattern(p["variants"]) for pid, p in PEOPLE.items()}
+SPEAK_RE = re.compile(r"قال|said|says|told|narrated")
+_norm_cache = {"version": -1, "texts": []}
+
+
+def _norm_texts():
+    if _norm_cache["version"] != LIBRARY_VERSION:
+        _norm_cache["texts"] = [normalize(d["title"] + " " + d["text"]) for d in CORPUS]
+        _norm_cache["version"] = LIBRARY_VERSION
+    return _norm_cache["texts"]
+
+
+def _detect_person(question: str):
+    q = normalize(question)
+    best = None
+    for pid, rx in PERSON_RE.items():
+        m = rx.search(q)
+        if m and (best is None or len(m.group(0)) > best[1]):
+            best = (pid, len(m.group(0)))
+    return best[0] if best else None
+
+
+def person_report(pid: str) -> dict:
+    """Counts every mention of the person in the books of the library, and lists the passages
+    where the person is quoted or narrated (a saying word within 80 characters)."""
+    person = PEOPLE[pid]
+    rx = PERSON_RE[pid]
+    manifest = {e["id"]: e for e in _read_manifest()}
+    per_book = {}
+    hits = []
+    total = sayings_total = 0
+    for rec, txt in zip(CORPUS, _norm_texts()):
+        bid = _book_of(rec["id"])
+        if bid not in manifest:
+            continue  # sample test data is not a book
+        ms = list(rx.finditer(txt))
+        if not ms:
+            continue
+        s = sum(1 for m in ms if SPEAK_RE.search(txt, max(0, m.start() - 80), m.end() + 80))
+        n = len(ms)
+        total += n
+        sayings_total += s
+        acc = per_book.setdefault(bid, [0, 0])
+        acc[0] += n
+        acc[1] += s
+        hits.append({"id": rec["id"], "book": manifest[bid]["title"], "count": n, "sayings": s,
+                     "snippet": rec["text"][:300]})
+    books = [{"id": b, "title": manifest[b]["title"], "mentions": v[0], "sayings": v[1]}
+             for b, v in per_book.items()]
+    books.sort(key=lambda x: -x["mentions"])
+    hits.sort(key=lambda h: (-h["sayings"], -h["count"]))
+    return {"name": person["name"], "total": total, "sayings": sayings_total,
+            "books": books, "top": hits[:8]}
 
 
 def _book_of(record_id: str) -> str:
@@ -59,7 +124,8 @@ def _read_manifest() -> list:
 
 
 def _reload_library():
-    global CORPUS, RETRIEVER
+    global CORPUS, RETRIEVER, LIBRARY_VERSION
+    LIBRARY_VERSION += 1
     CORPUS = load_corpus_dir(BASE_DIR / "corpus")
     RETRIEVER = Retriever(CORPUS, use_embeddings=os.getenv("USE_EMBEDDINGS") == "1")
 
@@ -84,6 +150,43 @@ def health():
 @app.get("/api/timeline")
 def timeline():
     return jsonify(TIMELINE)
+
+
+MAPS_DIR = BASE_DIR / "data" / "maps"
+_SNAP_RE = re.compile(r"^world_(bc)?(\d+)\.geojson$", re.IGNORECASE)
+
+
+def _snapshots() -> dict:
+    """Map files named world_<year>.geojson or world_bc<year>.geojson (historical-basemaps naming)."""
+    snaps = {}
+    if MAPS_DIR.exists():
+        for p in MAPS_DIR.iterdir():
+            m = _SNAP_RE.match(p.name)
+            if m:
+                y = int(m.group(2))
+                snaps[-y if m.group(1) else y] = p
+    return dict(sorted(snaps.items()))
+
+
+@lru_cache(maxsize=8)
+def _load_geojson(path_str: str) -> dict:
+    return json.loads(Path(path_str).read_text(encoding="utf-8"))
+
+
+@app.get("/api/map")
+def map_snapshot():
+    year = request.args.get("year", type=int) or 661
+    snaps = _snapshots()
+    if not snaps:
+        return jsonify(available=False)
+    earlier = [y for y in snaps if y <= year]
+    key = max(earlier) if earlier else min(snaps)
+    return jsonify(available=True, snapshot_year=key, geojson=_load_geojson(str(snaps[key])))
+
+
+@app.get("/api/empires")
+def empires():
+    return jsonify(json.loads((BASE_DIR / "config" / "empires.json").read_text(encoding="utf-8")))
 
 
 @app.get("/api/books")
@@ -191,8 +294,7 @@ def add_book():
     return jsonify(ok=True, id=bid, passages=len(CORPUS), documents=len(CORPUS))
 
 
-@app.post("/api/ask")
-def ask():
+def _ask_core():
     data = request.get_json(silent=True) or {}
     question = (data.get("question") or "").strip()
     lang = data.get("lang")
@@ -234,6 +336,59 @@ def ask():
                               "Matching passages are listed below.",
                        sources=passages, mode="retrieval", search_terms=search_terms)
     return jsonify(answer=answer, sources=passages, mode="llm", search_terms=search_terms)
+
+
+
+
+@app.post("/api/ask")
+def ask():
+    body = request.get_json(silent=True) or {}
+    pid = _detect_person(body.get("question") or "")
+    result = _ask_core()
+    response, status = (result if isinstance(result, tuple) else (result, None))
+    data = response.get_json()
+    data["person"] = person_report(pid) if pid else None
+    return (jsonify(data), status) if status else jsonify(data)
+
+
+CALIPHS = json.loads((BASE_DIR / "config" / "caliphs.json").read_text(encoding="utf-8"))["caliphs"]
+CALIPH_BY_KEY = {c["key"]: c for c in CALIPHS}
+
+
+def _evidence(variants) -> dict:
+    """Mentions of a caliph in the library books, with the passages that mention him most."""
+    rx = _var_pattern(variants)
+    manifest = {e["id"]: e for e in _read_manifest()}
+    per_book, hits, total = {}, [], 0
+    for rec, txt in zip(CORPUS, _norm_texts()):
+        bid = _book_of(rec["id"])
+        if bid not in manifest:
+            continue
+        n = len(rx.findall(txt))
+        if not n:
+            continue
+        total += n
+        per_book[bid] = per_book.get(bid, 0) + n
+        hits.append({"id": rec["id"], "book": manifest[bid]["title"], "count": n, "snippet": rec["text"][:260]})
+    books = [{"title": manifest[b]["title"], "mentions": c}
+             for b, c in sorted(per_book.items(), key=lambda x: -x[1])]
+    hits.sort(key=lambda h: -h["count"])
+    return {"total": total, "books": books, "top": hits[:5]}
+
+
+@app.get("/api/caliphs")
+def caliph_list():
+    return jsonify([{k: c[k] for k in ("key", "dynasty", "dynasty_name", "name", "reign_text")} for c in CALIPHS])
+
+
+@app.get("/api/caliph")
+def caliph_profile():
+    c = CALIPH_BY_KEY.get(request.args.get("key", ""))
+    if not c:
+        return jsonify(error="Unknown caliph"), 404
+    profile = dict(c)
+    profile["evidence"] = _evidence(c["variants"])
+    return jsonify(profile)
 
 
 if __name__ == "__main__":

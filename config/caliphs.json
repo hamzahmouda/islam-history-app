@@ -1,0 +1,2459 @@
+{
+ "note": "Caliph profiles. Dates and facts are a draft: verify each against a reference before publishing. Evidence (mentions in the library) is computed automatically.",
+ "caliphs": [
+  {
+   "key": "Abu Bakr",
+   "dynasty": "rashidun",
+   "dynasty_name": {
+    "en": "Rashidun Caliphate",
+    "ar": "الخلافة الراشدة"
+   },
+   "name": {
+    "en": "Abu Bakr al-Siddiq",
+    "ar": "أبو بكر الصديق"
+   },
+   "reign_text": "632–634",
+   "death": 634,
+   "capital": "Medina",
+   "summary": {
+    "en": "First caliph. Led the campaigns against tribes that refused to pay zakat (the Ridda wars).",
+    "ar": ""
+   },
+   "variants": [
+    "Abu Bakr al-Siddiq",
+    "أبو بكر الصديق",
+    "الخليفة أبو بكر الصديق"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Abdullah ibn Abi Quhafa al-Taymi al-Qurashi",
+    "kunya": "Abu Bakr",
+    "laqab": "al-Siddiq",
+    "tribe": "Banu Taym (Quraysh), Mecca",
+    "birth": "c. 573, Mecca (traditional estimate)",
+    "death": "23 August 634 (13 AH), Medina",
+    "burial": "Medina, beside the Prophet",
+    "predecessor": "Muhammad (as leader of the community)",
+    "successor": "Umar ibn al-Khattab",
+    "selection": "Chosen at the gathering in the Saqifa of Bani Sa'ida (632) after consultation",
+    "wives": [
+     "Qutayla bint Abd al-Uzza",
+     "Umm Ruman",
+     "Asma bint Umays"
+    ],
+    "children": [
+     "Aisha (wife of the Prophet)",
+     "Asma bint Abi Bakr",
+     "Abdullah ibn Abi Bakr"
+    ],
+    "events": [
+     {
+      "y": 632,
+      "en": "Elected caliph at the Saqifa of Bani Sa'ida"
+     },
+     {
+      "y": 632,
+      "en": "Ridda wars against tribes that refused zakat or rejected the new leadership"
+     },
+     {
+      "y": 633,
+      "en": "Battle of Yamama against Musaylima"
+     },
+     {
+      "y": 633,
+      "en": "Campaigns into Iraq and Syria begin under commanders such as Khalid ibn al-Walid"
+     },
+     {
+      "y": 634,
+      "en": "Dies in Medina; Umar succeeds him"
+     }
+    ],
+    "administration": [
+     "Traditionally credited with the first written collection of the Quran, carried out by Zayd ibn Thabit"
+    ],
+    "legacy": "The first caliph and companion of the Hijra. In Sunni tradition he is the first of the Rashidun. Shia tradition does not accept his caliphate as legitimate.",
+    "sources": "Classical biographies and histories (e.g. Ibn Sa'd, al-Tabari). Check each claim against the library passages.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "Umar",
+   "dynasty": "rashidun",
+   "dynasty_name": {
+    "en": "Rashidun Caliphate",
+    "ar": "الخلافة الراشدة"
+   },
+   "name": {
+    "en": "Umar ibn al-Khattab",
+    "ar": "عمر بن الخطاب"
+   },
+   "reign_text": "634–644",
+   "death": 644,
+   "capital": "Medina",
+   "summary": {
+    "en": "Expansion into Syria, Iraq, Persia and Egypt. Assassinated in 644. The Hijri calendar is traditionally linked to his time.",
+    "ar": ""
+   },
+   "variants": [
+    "Umar ibn al-Khattab",
+    "عمر بن الخطاب",
+    "الخليفة عمر بن الخطاب"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Umar ibn al-Khattab al-Adawi al-Qurashi",
+    "kunya": "Abu Hafs",
+    "laqab": "al-Faruq; Amir al-Mu'minin",
+    "tribe": "Banu Adi (Quraysh), Mecca",
+    "birth": "c. 583, Mecca (traditional estimate)",
+    "death": "November 644 (late Dhu al-Hijjah 23 AH), Medina",
+    "burial": "Medina, beside the Prophet and Abu Bakr",
+    "predecessor": "Abu Bakr al-Siddiq",
+    "successor": "Uthman ibn Affan (chosen by a council of six)",
+    "selection": "Named Abu Bakr's successor; before his death he set up a council of six to choose the next caliph",
+    "wives": [
+     "Zaynab bint Madhun",
+     "Umm Kulthum bint Ali ibn Abi Talib (traditional sources)"
+    ],
+    "children": [
+     "Hafsa (wife of the Prophet)",
+     "Abdullah ibn Umar"
+    ],
+    "events": [
+     {
+      "y": 634,
+      "en": "Becomes the second caliph"
+     },
+     {
+      "y": 636,
+      "en": "Battle of Yarmouk in Syria; Battle of al-Qadisiyya in Iraq"
+     },
+     {
+      "y": 637,
+      "en": "Jerusalem surrenders to the Muslim armies"
+     },
+     {
+      "y": 640,
+      "en": "Conquest of Egypt by Amr ibn al-As begins"
+     },
+     {
+      "y": 642,
+      "en": "Battle of Nahavand (Persia)"
+     },
+     {
+      "y": 644,
+      "en": "Stabbed while leading the dawn prayer in Medina; dies a few days later"
+     }
+    ],
+    "administration": [
+     "Traditionally credited with the diwan, a register of stipends for the Muslims",
+     "Appointed provincial governors and oversaw their conduct",
+     "The Hijri calendar is traditionally linked to his time (c. 638)"
+    ],
+    "legacy": "Amir al-Mu'minin. Under his rule the Muslim armies took Syria, Iraq, Persia and Egypt, and the basic institutions of the state were formed. Revered in Sunni tradition; Shia accounts are critical of him.",
+    "sources": "Classical histories (al-Tabari, Ibn al-Athir, Ibn Sa'd). Verify the dates of the conquests and the diwan against the library passages.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "Uthman",
+   "dynasty": "rashidun",
+   "dynasty_name": {
+    "en": "Rashidun Caliphate",
+    "ar": "الخلافة الراشدة"
+   },
+   "name": {
+    "en": "Uthman ibn Affan",
+    "ar": "عثمان بن عفان"
+   },
+   "reign_text": "644–656",
+   "death": 656,
+   "capital": "Medina",
+   "summary": {
+    "en": "Had the Quran text copied and sent to the provinces. Killed in Medina in 656.",
+    "ar": ""
+   },
+   "variants": [
+    "Uthman ibn Affan",
+    "عثمان بن عفان",
+    "الخليفة عثمان بن عفان"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Uthman ibn Affan al-Umawi al-Qurashi",
+    "kunya": "Abu Amr",
+    "laqab": "Dhu al-Nurayn (the one with two lights)",
+    "tribe": "Banu Umayya (Quraysh), Mecca",
+    "birth": "c. 576, Mecca (traditional estimate)",
+    "death": "June 656 (18 Dhu al-Hijjah 35 AH), Medina",
+    "burial": "Medina, al-Baqi' cemetery (traditional)",
+    "predecessor": "Umar ibn al-Khattab",
+    "successor": "Ali ibn Abi Talib",
+    "selection": "Chosen by the council of six appointed by Umar (644)",
+    "wives": [
+     "Ruqayya bint Muhammad",
+     "Umm Kulthum bint Muhammad (after Ruqayya's death)"
+    ],
+    "children": [
+     "Abdullah ibn Uthman (son of Ruqayya)"
+    ],
+    "events": [
+     {
+      "y": 644,
+      "en": "Elected caliph by the council"
+     },
+     {
+      "y": 647,
+      "en": "Campaigns into Ifriqiya (North Africa)"
+     },
+     {
+      "y": 649,
+      "en": "Naval raids on Cyprus under Muawiya"
+     },
+     {
+      "y": 650,
+      "en": "The Quran text is standardized and copies are sent to the provinces (around 650–653)"
+     },
+     {
+      "y": 655,
+      "en": "Unrest in Egypt, Kufa and Basra; rebels arrive in Medina"
+     },
+     {
+      "y": 656,
+      "en": "Killed in his house in Medina"
+     }
+    ],
+    "administration": [
+     "Gave many governorships to members of his Umayyad clan; this was a main cause of the criticism against him",
+     "Standardized the Quran text under a committee led by Zayd ibn Thabit"
+    ],
+    "legacy": "The standard Quran text used today is traditionally attributed to his reign. His last years brought the First Fitna (civil strife), which shaped later political divisions.",
+    "sources": "Classical histories (al-Tabari, al-Ya'qubi). The dates of the standardization and the revolt are debated: check the library passages.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "Ali",
+   "dynasty": "rashidun",
+   "dynasty_name": {
+    "en": "Rashidun Caliphate",
+    "ar": "الخلافة الراشدة"
+   },
+   "name": {
+    "en": "Ali ibn Abi Talib",
+    "ar": "علي بن أبي طالب"
+   },
+   "reign_text": "656–661",
+   "death": 661,
+   "capital": "Kufa",
+   "summary": {
+    "en": "Fourth caliph. Moved the capital to Kufa. Killed in Kufa in 661.",
+    "ar": ""
+   },
+   "variants": [
+    "Ali ibn Abi Talib",
+    "علي بن أبي طالب",
+    "الخليفة علي بن أبي طالب"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Ali ibn Abi Talib al-Hashimi al-Qurashi",
+    "kunya": "Abu al-Hasan; Abu Turab (as named in some traditions)",
+    "laqab": "Amir al-Mu'minin; al-Murtada",
+    "tribe": "Banu Hashim (Quraysh), Mecca",
+    "birth": "c. 600, Mecca (traditional estimate)",
+    "death": "28 January 661 (Ramadan 40 AH), Kufa",
+    "burial": "Najaf (the tradition most accepted by Shia; historical sources differ)",
+    "predecessor": "Uthman ibn Affan",
+    "successor": "Hasan ibn Ali (he renounced the caliphate in favour of Muawiya in 661)",
+    "selection": "Pledged allegiance in Medina after the killing of Uthman (656)",
+    "wives": [
+     "Fatima bint Muhammad",
+     "Umm al-Banin (Fatima bint Hizam)",
+     "Khawla bint Ja'far (mother of Muhammad ibn al-Hanafiyya, traditional sources)"
+    ],
+    "children": [
+     "Hasan ibn Ali",
+     "Husayn ibn Ali",
+     "Zaynab bint Ali"
+    ],
+    "events": [
+     {
+      "y": 656,
+      "en": "Pledge of allegiance in Medina"
+     },
+     {
+      "y": 656,
+      "en": "Battle of the Camel near Basra"
+     },
+     {
+      "y": 657,
+      "en": "Capital moved to Kufa"
+     },
+     {
+      "y": 657,
+      "en": "Battle of Siffin against Muawiya; the arbitration (tahkim) that followed splits his army"
+     },
+     {
+      "y": 658,
+      "en": "The Kharijites (Khawarij) break with him after the arbitration"
+     },
+     {
+      "y": 661,
+      "en": "Killed in the mosque of Kufa by a Kharijite; Hasan's treaty with Muawiya follows"
+     }
+    ],
+    "administration": [
+     "Appointed governors across Iraq, Hijaz and Yemen; struggled with rival factions among his supporters"
+    ],
+    "legacy": "Fourth caliph in Sunni tradition. First Imam in Shia tradition, which gives him central religious status. The events of his caliphate are the main source of the Sunni-Shia division.",
+    "sources": "Classical histories (al-Tabari, al-Mas'udi, al-Baladhuri). Both Sunni and Shia accounts of the arbitration and his death differ: present both.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "Muawiya",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Muawiya I",
+    "ar": "معاوية بن أبي سفيان"
+   },
+   "reign_text": "661–680",
+   "death": 680,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Founder of the Umayyad caliphate; Damascus became the capital.",
+    "ar": ""
+   },
+   "variants": [
+    "Muawiya I",
+    "معاوية بن أبي سفيان",
+    "الخليفة معاوية بن أبي سفيان"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Muawiya ibn Abi Sufyan ibn Harb al-Umawi",
+    "kunya": "Abu Abd al-Rahman",
+    "laqab": "",
+    "tribe": "Banu Umayya (Quraysh), Mecca",
+    "birth": "c. 602, Mecca (traditional estimate)",
+    "death": "April 680 (Rajab 60 AH), Damascus",
+    "burial": "Damascus",
+    "predecessor": "Hasan ibn Ali (treaty of 661)",
+    "successor": "Yazid ibn Muawiya (named as successor during his life)",
+    "selection": "Proclaimed caliph in Jerusalem in 661, after the treaty with Hasan",
+    "wives": [
+     "Maysun bint Bahdal",
+     "Fakhita bint Qarazah (traditional sources)"
+    ],
+    "children": [
+     "Yazid I",
+     "Abd Allah (traditional sources)"
+    ],
+    "events": [
+     {
+      "y": 661,
+      "en": "Proclaimed caliph; Damascus becomes the capital"
+     },
+     {
+      "y": 670,
+      "en": "Kairouan founded in North Africa under Uqba ibn Nafi"
+     },
+     {
+      "y": 674,
+      "en": "Naval siege of Constantinople begins (674–678)"
+     },
+     {
+      "y": 680,
+      "en": "Dies in Damascus; his son Yazid succeeds him"
+     }
+    ],
+    "administration": [
+     "Built a standing army in Syria and a navy used in the sea campaigns",
+     "Traditionally credited with a postal (barid) service",
+     "Relied on administrators trained in the Byzantine and Persian traditions"
+    ],
+    "legacy": "Founder of the Umayyad caliphate. He introduced hereditary succession by naming his son Yazid. Sunni and Shia accounts judge him very differently.",
+    "sources": "Classical histories (al-Tabari, al-Ya'qubi). Check the claims about the navy and the postal service against the library.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "Yazid",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Yazid I",
+    "ar": "يزيد بن معاوية"
+   },
+   "reign_text": "680–683",
+   "death": 683,
+   "capital": "Damascus",
+   "summary": {
+    "en": "The Battle of Karbala (680) took place during his reign.",
+    "ar": ""
+   },
+   "variants": [
+    "Yazid I",
+    "يزيد بن معاوية",
+    "الخليفة يزيد بن معاوية"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muawiya II",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Muawiya II",
+    "ar": "معاوية بن يزيد"
+   },
+   "reign_text": "683–684",
+   "death": 684,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Short reign during the second civil war.",
+    "ar": ""
+   },
+   "variants": [
+    "Muawiya II",
+    "معاوية بن يزيد",
+    "الخليفة معاوية بن يزيد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Marwan",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Marwan I",
+    "ar": "مروان بن الحكم"
+   },
+   "reign_text": "684–685",
+   "death": 685,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Short reign. The Marwanid branch of the Umayyads descends from him.",
+    "ar": ""
+   },
+   "variants": [
+    "Marwan I",
+    "مروان بن الحكم",
+    "الخليفة مروان بن الحكم"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Abd al-Malik",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Abd al-Malik",
+    "ar": "عبد الملك بن مروان"
+   },
+   "reign_text": "685–705",
+   "death": 705,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Attributed to his reign: Arabization of the administration and Islamic coinage. The Dome of the Rock was completed around 691–692.",
+    "ar": ""
+   },
+   "variants": [
+    "Abd al-Malik",
+    "عبد الملك بن مروان",
+    "الخليفة عبد الملك بن مروان"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Abd al-Malik ibn Marwan ibn al-Hakam al-Umawi",
+    "kunya": "Abu al-Walid",
+    "laqab": "",
+    "tribe": "Banu Umayya (Quraysh), Medina",
+    "birth": "c. 646, Medina (traditional estimate)",
+    "death": "October 705 (Shawwal 86 AH), Damascus",
+    "burial": "Damascus",
+    "predecessor": "Marwan ibn al-Hakam",
+    "successor": "al-Walid I ibn Abd al-Malik",
+    "selection": "Succeeded his father Marwan I (685) and ended the second civil war (692)",
+    "wives": [
+     "Atika bint Yazid (traditional sources)"
+    ],
+    "children": [
+     "al-Walid I",
+     "Sulayman",
+     "Yazid II",
+     "Hisham (all later caliphs)"
+    ],
+    "events": [
+     {
+      "y": 685,
+      "en": "Becomes caliph after his father Marwan I"
+     },
+     {
+      "y": 692,
+      "en": "Ibn al-Zubayr killed; the second civil war ends"
+     },
+     {
+      "y": 691,
+      "en": "Dome of the Rock built in Jerusalem (completed around 691–692)"
+     },
+     {
+      "y": 696,
+      "en": "Monetary reform: Islamic coinage with Arabic inscriptions (around 696–697)"
+     },
+     {
+      "y": 705,
+      "en": "Dies in Damascus"
+     }
+    ],
+    "administration": [
+     "Governor al-Hajjaj ibn Yusuf ran Iraq and the east on his behalf",
+     "Arabization of the administration is traditionally attributed to his reign"
+    ],
+    "legacy": "Consolidated Umayyad power after the civil wars. The Dome of the Rock and the monetary reform are his best-known works.",
+    "sources": "Classical histories (al-Tabari, al-Baladhuri). Check the dates of the coinage reform and of the Arabization of the diwan before citing them.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "al-Walid",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "al-Walid I",
+    "ar": "الوليد بن عبد الملك"
+   },
+   "reign_text": "705–715",
+   "death": 715,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Major building programme, including the Great Umayyad Mosque in Damascus. Large conquests in Spain and Central Asia.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Walid I",
+    "الوليد بن عبد الملك",
+    "الخليفة الوليد بن عبد الملك"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Sulayman",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Sulayman",
+    "ar": "سليمان بن عبد الملك"
+   },
+   "reign_text": "715–717",
+   "death": 717,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Led the siege of Constantinople (717–718).",
+    "ar": ""
+   },
+   "variants": [
+    "Sulayman",
+    "سليمان بن عبد الملك",
+    "الخليفة سليمان بن عبد الملك"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Umar II",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Umar II",
+    "ar": "عمر بن عبد العزيز"
+   },
+   "reign_text": "717–720",
+   "death": 720,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Known for reforms and piety; remembered in Sunni tradition as a just ruler.",
+    "ar": ""
+   },
+   "variants": [
+    "Umar II",
+    "عمر بن عبد العزيز",
+    "الخليفة عمر بن عبد العزيز"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Yazid II",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Yazid II",
+    "ar": "يزيد بن عبد الملك"
+   },
+   "reign_text": "720–724",
+   "death": 724,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Short reign.",
+    "ar": ""
+   },
+   "variants": [
+    "Yazid II",
+    "يزيد بن عبد الملك",
+    "الخليفة يزيد بن عبد الملك"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Hisham",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Hisham",
+    "ar": "هشام بن عبد الملك"
+   },
+   "reign_text": "724–743",
+   "death": 743,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Long reign; revolts in Iraq and Khurasan.",
+    "ar": ""
+   },
+   "variants": [
+    "Hisham",
+    "هشام بن عبد الملك",
+    "الخليفة هشام بن عبد الملك"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "al-Walid II",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "al-Walid II",
+    "ar": "الوليد بن يزيد"
+   },
+   "reign_text": "743–744",
+   "death": 744,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Short reign, ended by his murder.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Walid II",
+    "الوليد بن يزيد",
+    "الخليفة الوليد بن يزيد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Yazid III",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Yazid III",
+    "ar": "يزيد بن الوليد"
+   },
+   "reign_text": "744",
+   "death": 744,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Very short reign.",
+    "ar": ""
+   },
+   "variants": [
+    "Yazid III",
+    "يزيد بن الوليد",
+    "الخليفة يزيد بن الوليد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ibrahim",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Ibrahim",
+    "ar": "إبراهيم بن الوليد"
+   },
+   "reign_text": "744",
+   "death": 744,
+   "capital": "Damascus",
+   "summary": {
+    "en": "Very short reign.",
+    "ar": ""
+   },
+   "variants": [
+    "Ibrahim",
+    "إبراهيم بن الوليد",
+    "الخليفة إبراهيم بن الوليد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Marwan II",
+   "dynasty": "umayyad",
+   "dynasty_name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "name": {
+    "en": "Marwan II",
+    "ar": "مروان بن محمد"
+   },
+   "reign_text": "744–750",
+   "death": 750,
+   "capital": "Harran",
+   "summary": {
+    "en": "The last Umayyad caliph. Killed in Egypt in 750.",
+    "ar": ""
+   },
+   "variants": [
+    "Marwan II",
+    "مروان بن محمد",
+    "الخليفة مروان بن محمد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Saffah",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Saffah",
+    "ar": "السفاح"
+   },
+   "reign_text": "750–754",
+   "death": 754,
+   "capital": "Kufa",
+   "summary": {
+    "en": "First Abbasid caliph; the Abbasid revolution was proclaimed in his name (750).",
+    "ar": ""
+   },
+   "variants": [
+    "al-Saffah",
+    "السفاح",
+    "الخليفة السفاح"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mansur",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mansur",
+    "ar": "المنصور"
+   },
+   "reign_text": "754–775",
+   "death": 775,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Founded Baghdad (762) as the new capital.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mansur",
+    "المنصور",
+    "الخليفة المنصور"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mahdi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mahdi",
+    "ar": "المهدي"
+   },
+   "reign_text": "775–785",
+   "death": 785,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mahdi",
+    "المهدي",
+    "الخليفة المهدي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Hadi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Hadi",
+    "ar": "الهادي"
+   },
+   "reign_text": "785–786",
+   "death": 786,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Hadi",
+    "الهادي",
+    "الخليفة الهادي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Harun",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "Harun al-Rashid",
+    "ar": "هارون الرشيد"
+   },
+   "reign_text": "786–809",
+   "death": 809,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "His reign is remembered as a high point of Abbasid power and culture.",
+    "ar": ""
+   },
+   "variants": [
+    "Harun al-Rashid",
+    "هارون الرشيد",
+    "الخليفة هارون الرشيد"
+   ],
+   "status": "draft",
+   "cv": {
+    "full_name": "Harun ibn al-Mahdi ibn al-Mansur al-Abbasi",
+    "kunya": "Abu Ja'far",
+    "laqab": "al-Rashid",
+    "tribe": "Banu Hashim (Abbasid branch)",
+    "birth": "766 (148 AH), Rayy",
+    "death": "24 March 809 (193 AH), Tus (Khurasan)",
+    "burial": "Tus (Khurasan)",
+    "predecessor": "al-Hadi (his brother)",
+    "successor": "al-Amin (his son), then al-Ma'mun by a prior agreement",
+    "selection": "Accession on the death of his brother al-Hadi (786)",
+    "wives": [
+     "Zubayda bint Ja'far"
+    ],
+    "children": [
+     "al-Amin (mother Zubayda)",
+     "al-Ma'mun (mother Marajil)"
+    ],
+    "events": [
+     {
+      "y": 786,
+      "en": "Accession to the caliphate"
+     },
+     {
+      "y": 797,
+      "en": "Exchange of embassies with Charlemagne begins (about 797–807)"
+     },
+     {
+      "y": 803,
+      "en": "Fall of the Barmakid viziers and the execution of Ja'far al-Barmaki"
+     },
+     {
+      "y": 806,
+      "en": "Campaigns against the Byzantine Empire under Nikephoros I"
+     },
+     {
+      "y": 809,
+      "en": "Dies on campaign in Tus (Khurasan)"
+     }
+    ],
+    "administration": [
+     "Relied on the Barmakid family of viziers until their fall in 803",
+     "Spent long periods at Raqqa as well as in Baghdad"
+    ],
+    "legacy": "His reign is remembered for wealth, court culture and the long campaigns against Byzantium. His later popular image owes much to literature, such as the Thousand and One Nights.",
+    "sources": "Classical histories (al-Tabari, al-Mas'udi). The popular image is partly legendary: separate the historical record from the literary tradition.",
+    "status": "draft"
+   }
+  },
+  {
+   "key": "Amin",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Amin",
+    "ar": "الأمين"
+   },
+   "reign_text": "809–813",
+   "death": 813,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Civil war with his brother al-Ma'mun.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Amin",
+    "الأمين",
+    "الخليفة الأمين"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ma'mun",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Ma'mun",
+    "ar": "المأمون"
+   },
+   "reign_text": "813–833",
+   "death": 833,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Founded the House of Wisdom (Bayt al-Hikma) and promoted translation. Introduced the mihna (inquisition) in 833.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Ma'mun",
+    "المأمون",
+    "الخليفة المأمون"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mu'tasim",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mu'tasim",
+    "ar": "المعتصم"
+   },
+   "reign_text": "833–842",
+   "death": 842,
+   "capital": "Samarra",
+   "summary": {
+    "en": "Moved the capital to Samarra (836).",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mu'tasim",
+    "المعتصم",
+    "الخليفة المعتصم"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Wathiq",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Wathiq",
+    "ar": "الواثق"
+   },
+   "reign_text": "842–847",
+   "death": 847,
+   "capital": "Samarra",
+   "summary": {
+    "en": "Continued the mihna.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Wathiq",
+    "الواثق",
+    "الخليفة الواثق"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mutawakkil",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mutawakkil",
+    "ar": "المتوكل"
+   },
+   "reign_text": "847–861",
+   "death": 861,
+   "capital": "Samarra",
+   "summary": {
+    "en": "Ended the mihna. Assassinated in 861.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mutawakkil",
+    "المتوكل",
+    "الخليفة المتوكل"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muntasir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muntasir",
+    "ar": "المنتصر"
+   },
+   "reign_text": "861–862",
+   "death": 862,
+   "capital": "Samarra",
+   "summary": {
+    "en": "Short reign.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muntasir",
+    "المنتصر",
+    "الخليفة المنتصر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Musta'in",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Musta'in",
+    "ar": "المستعين"
+   },
+   "reign_text": "862–866",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Musta'in",
+    "المستعين",
+    "الخليفة المستعين"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mu'tazz",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mu'tazz",
+    "ar": "المعتز"
+   },
+   "reign_text": "866–869",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mu'tazz",
+    "المعتز",
+    "الخليفة المعتز"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muhtadi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muhtadi",
+    "ar": "المهتدي"
+   },
+   "reign_text": "869–870",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muhtadi",
+    "المهتدي",
+    "الخليفة المهتدي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mu'tamid",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mu'tamid",
+    "ar": "المعتمد"
+   },
+   "reign_text": "870–892",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mu'tamid",
+    "المعتمد",
+    "الخليفة المعتمد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mu'tadid",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mu'tadid",
+    "ar": "المعتضد"
+   },
+   "reign_text": "892–902",
+   "death": 902,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Moved the capital back to Baghdad (892).",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mu'tadid",
+    "المعتضد",
+    "الخليفة المعتضد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muktafi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muktafi",
+    "ar": "المكتفي"
+   },
+   "reign_text": "902–908",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muktafi",
+    "المكتفي",
+    "الخليفة المكتفي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muqtadir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muqtadir",
+    "ar": "المقتدر"
+   },
+   "reign_text": "908–932",
+   "death": 932,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Long but weak reign under the influence of court factions.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muqtadir",
+    "المقتدر",
+    "الخليفة المقتدر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Qahir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Qahir",
+    "ar": "القاهر"
+   },
+   "reign_text": "932–934",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Qahir",
+    "القاهر",
+    "الخليفة القاهر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Radi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Radi",
+    "ar": "الراضي"
+   },
+   "reign_text": "934–940",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Radi",
+    "الراضي",
+    "الخليفة الراضي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muttaqi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muttaqi",
+    "ar": "المتقي"
+   },
+   "reign_text": "940–944",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muttaqi",
+    "المتقي",
+    "الخليفة المتقي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustakfi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mustakfi",
+    "ar": "المستكفي"
+   },
+   "reign_text": "944–946",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mustakfi",
+    "المستكفي",
+    "الخليفة المستكفي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muti",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muti",
+    "ar": "المطيع"
+   },
+   "reign_text": "946–974",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muti",
+    "المطيع",
+    "الخليفة المطيع"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ta'i",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Ta'i",
+    "ar": "الطائع"
+   },
+   "reign_text": "974–991",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Ta'i",
+    "الطائع",
+    "الخليفة الطائع"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Qadir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Qadir",
+    "ar": "القادر"
+   },
+   "reign_text": "991–1031",
+   "death": 1031,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Reigned under the Buyids; the caliph's authority was largely symbolic.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Qadir",
+    "القادر",
+    "الخليفة القادر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Qa'im",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Qa'im",
+    "ar": "القائم"
+   },
+   "reign_text": "1031–1075",
+   "death": 1075,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "The Seljuks entered Baghdad in 1055, during the period of his reign.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Qa'im",
+    "القائم",
+    "الخليفة القائم"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muqtadi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muqtadi",
+    "ar": "المقتدي"
+   },
+   "reign_text": "1075–1094",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muqtadi",
+    "المقتدي",
+    "الخليفة المقتدي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustazhir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mustazhir",
+    "ar": "المستظهر"
+   },
+   "reign_text": "1094–1118",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mustazhir",
+    "المستظهر",
+    "الخليفة المستظهر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustarshid",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mustarshid",
+    "ar": "المسترشد"
+   },
+   "reign_text": "1118–1135",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mustarshid",
+    "المسترشد",
+    "الخليفة المسترشد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Rashid",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Rashid",
+    "ar": "الراشد"
+   },
+   "reign_text": "1135–1136",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Rashid",
+    "الراشد",
+    "الخليفة الراشد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Muqtafi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Muqtafi",
+    "ar": "المقتفي"
+   },
+   "reign_text": "1136–1160",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Muqtafi",
+    "المقتفي",
+    "الخليفة المقتفي"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustanjid",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mustanjid",
+    "ar": "المستنجد"
+   },
+   "reign_text": "1160–1170",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mustanjid",
+    "المستنجد",
+    "الخليفة المستنجد"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustadi",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mustadi",
+    "ar": "المستضيء"
+   },
+   "reign_text": "1170–1180",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mustadi",
+    "المستضيء",
+    "الخليفة المستضيء"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Nasir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Nasir",
+    "ar": "الناصر"
+   },
+   "reign_text": "1180–1225",
+   "death": 1225,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "Long reign; increased the political influence of the caliphate.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Nasir",
+    "الناصر",
+    "الخليفة الناصر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Zahir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Zahir",
+    "ar": "الظاهر"
+   },
+   "reign_text": "1225–1226",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Zahir",
+    "الظاهر",
+    "الخليفة الظاهر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustansir",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Mustansir",
+    "ar": "المستنصر"
+   },
+   "reign_text": "1226–1242",
+   "death": null,
+   "capital": null,
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "al-Mustansir",
+    "المستنصر",
+    "الخليفة المستنصر"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Musta'sim",
+   "dynasty": "abbasid",
+   "dynasty_name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "name": {
+    "en": "al-Musta'sim",
+    "ar": "المستعصم"
+   },
+   "reign_text": "1242–1258",
+   "death": 1258,
+   "capital": "Baghdad",
+   "summary": {
+    "en": "The last Abbasid caliph in Baghdad. Killed when the Mongols took the city in 1258.",
+    "ar": ""
+   },
+   "variants": [
+    "al-Musta'sim",
+    "المستعصم",
+    "الخليفة المستعصم"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Selim I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Selim I",
+    "ar": "سليم الأول"
+   },
+   "reign_text": "1512–1520",
+   "death": 1520,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "Conquered Mamluk Egypt in 1517; the caliphal title is associated with the Ottomans from this time.",
+    "ar": ""
+   },
+   "variants": [
+    "Selim I",
+    "سليم الأول",
+    "السلطان سليم الأول"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Suleiman I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Suleiman I",
+    "ar": "سليمان القانوني"
+   },
+   "reign_text": "1520–1566",
+   "death": 1566,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "The empire's largest extent in this period; known for the codification of law (Kanun).",
+    "ar": ""
+   },
+   "variants": [
+    "Suleiman I",
+    "سليمان القانوني",
+    "السلطان سليمان القانوني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Selim II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Selim II",
+    "ar": "سليم الثاني"
+   },
+   "reign_text": "1566–1574",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Selim II",
+    "سليم الثاني",
+    "السلطان سليم الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Murad III",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Murad III",
+    "ar": "مراد الثالث"
+   },
+   "reign_text": "1574–1595",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Murad III",
+    "مراد الثالث",
+    "السلطان مراد الثالث"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mehmed III",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mehmed III",
+    "ar": "محمد الثالث"
+   },
+   "reign_text": "1595–1603",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mehmed III",
+    "محمد الثالث",
+    "السلطان محمد الثالث"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ahmed I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Ahmed I",
+    "ar": "أحمد الأول"
+   },
+   "reign_text": "1603–1617",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Ahmed I",
+    "أحمد الأول",
+    "السلطان أحمد الأول"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustafa I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mustafa I",
+    "ar": "مصطفى الأول"
+   },
+   "reign_text": "1617–1623",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mustafa I",
+    "مصطفى الأول",
+    "السلطان مصطفى الأول"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Osman II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Osman II",
+    "ar": "عثمان الثاني"
+   },
+   "reign_text": "1618–1622",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Osman II",
+    "عثمان الثاني",
+    "السلطان عثمان الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Murad IV",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Murad IV",
+    "ar": "مراد الرابع"
+   },
+   "reign_text": "1623–1640",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Murad IV",
+    "مراد الرابع",
+    "السلطان مراد الرابع"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ibrahim",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Ibrahim",
+    "ar": "إبراهيم"
+   },
+   "reign_text": "1640–1648",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Ibrahim",
+    "إبراهيم",
+    "السلطان إبراهيم"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mehmed IV",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mehmed IV",
+    "ar": "محمد الرابع"
+   },
+   "reign_text": "1648–1687",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mehmed IV",
+    "محمد الرابع",
+    "السلطان محمد الرابع"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Suleiman II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Suleiman II",
+    "ar": "سليمان الثاني"
+   },
+   "reign_text": "1687–1691",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Suleiman II",
+    "سليمان الثاني",
+    "السلطان سليمان الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ahmed II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Ahmed II",
+    "ar": "أحمد الثاني"
+   },
+   "reign_text": "1691–1695",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Ahmed II",
+    "أحمد الثاني",
+    "السلطان أحمد الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustafa II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mustafa II",
+    "ar": "مصطفى الثاني"
+   },
+   "reign_text": "1695–1703",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mustafa II",
+    "مصطفى الثاني",
+    "السلطان مصطفى الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Ahmed III",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Ahmed III",
+    "ar": "أحمد الثالث"
+   },
+   "reign_text": "1703–1730",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Ahmed III",
+    "أحمد الثالث",
+    "السلطان أحمد الثالث"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mahmud I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mahmud I",
+    "ar": "محمود الأول"
+   },
+   "reign_text": "1730–1754",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mahmud I",
+    "محمود الأول",
+    "السلطان محمود الأول"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Osman III",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Osman III",
+    "ar": "عثمان الثالث"
+   },
+   "reign_text": "1754–1757",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Osman III",
+    "عثمان الثالث",
+    "السلطان عثمان الثالث"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustafa III",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mustafa III",
+    "ar": "مصطفى الثالث"
+   },
+   "reign_text": "1757–1774",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mustafa III",
+    "مصطفى الثالث",
+    "السلطان مصطفى الثالث"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Abdulhamid I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Abdulhamid I",
+    "ar": "عبد الحميد الأول"
+   },
+   "reign_text": "1774–1789",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Abdulhamid I",
+    "عبد الحميد الأول",
+    "السلطان عبد الحميد الأول"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Selim III",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Selim III",
+    "ar": "سليم الثالث"
+   },
+   "reign_text": "1789–1807",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Selim III",
+    "سليم الثالث",
+    "السلطان سليم الثالث"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mustafa IV",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mustafa IV",
+    "ar": "مصطفى الرابع"
+   },
+   "reign_text": "1807–1808",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mustafa IV",
+    "مصطفى الرابع",
+    "السلطان مصطفى الرابع"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mahmud II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mahmud II",
+    "ar": "محمود الثاني"
+   },
+   "reign_text": "1808–1839",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mahmud II",
+    "محمود الثاني",
+    "السلطان محمود الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Abdulmejid I",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Abdulmejid I",
+    "ar": "عبد المجيد الأول"
+   },
+   "reign_text": "1839–1861",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Abdulmejid I",
+    "عبد المجيد الأول",
+    "السلطان عبد المجيد الأول"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Abdulaziz",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Abdulaziz",
+    "ar": "عبد العزيز"
+   },
+   "reign_text": "1861–1876",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Abdulaziz",
+    "عبد العزيز",
+    "السلطان عبد العزيز"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Murad V",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Murad V",
+    "ar": "مراد الخامس"
+   },
+   "reign_text": "1876",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Murad V",
+    "مراد الخامس",
+    "السلطان مراد الخامس"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Abdulhamid II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Abdulhamid II",
+    "ar": "عبد الحميد الثاني"
+   },
+   "reign_text": "1876–1909",
+   "death": 1918,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "Pan-Islamic policy; deposed in 1909.",
+    "ar": ""
+   },
+   "variants": [
+    "Abdulhamid II",
+    "عبد الحميد الثاني",
+    "السلطان عبد الحميد الثاني"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mehmed V",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mehmed V",
+    "ar": "محمد الخامس"
+   },
+   "reign_text": "1909–1918",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "",
+    "ar": ""
+   },
+   "variants": [
+    "Mehmed V",
+    "محمد الخامس",
+    "السلطان محمد الخامس"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Mehmed VI",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Mehmed VI",
+    "ar": "محمد السادس"
+   },
+   "reign_text": "1918–1922",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "The last sultan; the sultanate was abolished in 1922.",
+    "ar": ""
+   },
+   "variants": [
+    "Mehmed VI",
+    "محمد السادس",
+    "السلطان محمد السادس"
+   ],
+   "status": "draft"
+  },
+  {
+   "key": "Abdulmejid II",
+   "dynasty": "ottoman",
+   "dynasty_name": {
+    "en": "Ottoman caliphate (sultans)",
+    "ar": "الخلافة العثمانية (السلاطين)"
+   },
+   "name": {
+    "en": "Abdulmejid II",
+    "ar": "عبد المجيد الثاني"
+   },
+   "reign_text": "1922–1924 (caliph only)",
+   "death": null,
+   "capital": "Istanbul",
+   "summary": {
+    "en": "The last caliph; the caliphate was abolished in March 1924.",
+    "ar": ""
+   },
+   "variants": [
+    "Abdulmejid II",
+    "عبد المجيد الثاني",
+    "السلطان عبد المجيد الثاني"
+   ],
+   "status": "draft"
+  }
+ ]
+}

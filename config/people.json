@@ -1,0 +1,96 @@
+{
+  "note": "Names and spellings used to find a person in the library. Add variants as needed (Arabic with and without diacritics, English transliterations).",
+  "people": [
+    {
+      "id": "aisha",
+      "name": {
+        "en": "Aisha bint Abi Bakr",
+        "ar": "عائشة بنت أبي بكر"
+      },
+      "variants": [
+        "عائشة",
+        "عائشه",
+        "عايشة",
+        "عايشه",
+        "أم المؤمنين عائشة",
+        "aisha",
+        "aishah",
+        "ayesha",
+        "ayisha"
+      ]
+    },
+    {
+      "id": "abu-hurayra",
+      "name": {
+        "en": "Abu Hurayra",
+        "ar": "أبو هريرة"
+      },
+      "variants": [
+        "أبو هريرة",
+        "ابو هريرة",
+        "abu hurayra",
+        "abu huraira",
+        "abu hurairah"
+      ]
+    },
+    {
+      "id": "abu-bakr",
+      "name": {
+        "en": "Abu Bakr",
+        "ar": "أبو بكر"
+      },
+      "variants": [
+        "أبو بكر",
+        "ابو بكر",
+        "abu bakr"
+      ]
+    },
+    {
+      "id": "umar",
+      "name": {
+        "en": "Umar ibn al-Khattab",
+        "ar": "عمر بن الخطاب"
+      },
+      "variants": [
+        "عمر بن الخطاب",
+        "umar ibn al-khattab"
+      ]
+    },
+    {
+      "id": "ali",
+      "name": {
+        "en": "Ali ibn Abi Talib",
+        "ar": "علي بن أبي طالب"
+      },
+      "variants": [
+        "علي بن أبي طالب",
+        "ali ibn abi talib"
+      ]
+    },
+    {
+      "id": "khadija",
+      "name": {
+        "en": "Khadija",
+        "ar": "خديجة"
+      },
+      "variants": [
+        "خديجة",
+        "خديجه",
+        "khadija",
+        "khadijah"
+      ]
+    },
+    {
+      "id": "ibn-abbas",
+      "name": {
+        "en": "Ibn Abbas",
+        "ar": "ابن عباس"
+      },
+      "variants": [
+        "ابن عباس",
+        "ibn abbas",
+        "ibn abbas"
+      ]
+    }
+  ]
+}

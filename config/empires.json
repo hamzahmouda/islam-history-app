@@ -1,0 +1,1211 @@
+{
+ "note": "Boundaries are schematic approximations written for this app; replace geometry with verified data where available.",
+ "empires": [
+  {
+   "id": "sasanian",
+   "name": {
+    "en": "Sasanian Empire",
+    "ar": "الدولة الساسانية"
+   },
+   "start": 224,
+   "end": 651,
+   "color": "#8d6e63",
+   "capital": {
+    "name": {
+     "en": "Ctesiphon",
+     "ar": "طيسفون"
+    },
+    "lat": 33.09,
+    "lon": 44.59
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       44,
+       37
+      ],
+      [
+       48,
+       37.5
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       35
+      ],
+      [
+       60,
+       38
+      ],
+      [
+       62,
+       36
+      ],
+      [
+       60,
+       32
+      ],
+      [
+       62,
+       26
+      ],
+      [
+       57,
+       25.5
+      ],
+      [
+       52,
+       27
+      ],
+      [
+       49,
+       30
+      ],
+      [
+       48,
+       30
+      ],
+      [
+       46,
+       33
+      ],
+      [
+       44,
+       37
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "byzantine",
+   "name": {
+    "en": "Byzantine Empire",
+    "ar": "الإمبراطورية البيزنطية"
+   },
+   "start": 330,
+   "end": 1453,
+   "color": "#5c6bc0",
+   "capital": {
+    "name": {
+     "en": "Constantinople",
+     "ar": "القسطنطينية"
+    },
+    "lat": 41.01,
+    "lon": 28.98
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "rashidun",
+   "name": {
+    "en": "Rashidun Caliphate",
+    "ar": "الخلافة الراشدة"
+   },
+   "start": 632,
+   "end": 661,
+   "color": "#1f7a57",
+   "capital": {
+    "name": {
+     "en": "Medina",
+     "ar": "المدينة المنورة"
+    },
+    "lat": 24.47,
+    "lon": 39.61
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       25,
+       31
+      ],
+      [
+       30,
+       31.5
+      ],
+      [
+       35,
+       33.5
+      ],
+      [
+       36,
+       36.5
+      ],
+      [
+       44,
+       37.2
+      ],
+      [
+       48,
+       37.5
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       54,
+       33
+      ],
+      [
+       58,
+       30
+      ],
+      [
+       62,
+       27
+      ],
+      [
+       61,
+       25
+      ],
+      [
+       57,
+       25.5
+      ],
+      [
+       52,
+       27
+      ],
+      [
+       49,
+       30
+      ],
+      [
+       50,
+       25
+      ],
+      [
+       56,
+       26
+      ],
+      [
+       59,
+       22.5
+      ],
+      [
+       55,
+       17
+      ],
+      [
+       45,
+       13
+      ],
+      [
+       42,
+       15
+      ],
+      [
+       39,
+       21
+      ],
+      [
+       36,
+       27
+      ],
+      [
+       34,
+       29
+      ],
+      [
+       32,
+       30
+      ],
+      [
+       25,
+       31
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "umayyad",
+   "name": {
+    "en": "Umayyad Caliphate",
+    "ar": "الخلافة الأموية"
+   },
+   "start": 661,
+   "end": 750,
+   "color": "#2e9e6b",
+   "capital": {
+    "name": {
+     "en": "Damascus",
+     "ar": "دمشق"
+    },
+    "lat": 33.51,
+    "lon": 36.29
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        10,
+        34
+       ],
+       [
+        11,
+        37
+       ],
+       [
+        20,
+        37
+       ],
+       [
+        30,
+        31.5
+       ],
+       [
+        35,
+        33.5
+       ],
+       [
+        36,
+        36.5
+       ],
+       [
+        44,
+        37.2
+       ],
+       [
+        48,
+        37.5
+       ],
+       [
+        50,
+        35
+       ],
+       [
+        55,
+        35
+       ],
+       [
+        60,
+        38
+       ],
+       [
+        66,
+        38
+       ],
+       [
+        70,
+        40
+       ],
+       [
+        74,
+        40
+       ],
+       [
+        71,
+        36
+       ],
+       [
+        68,
+        32
+       ],
+       [
+        66,
+        25
+       ],
+       [
+        61,
+        25
+       ],
+       [
+        57,
+        25.5
+       ],
+       [
+        52,
+        27
+       ],
+       [
+        49,
+        30
+       ],
+       [
+        50,
+        25
+       ],
+       [
+        56,
+        26
+       ],
+       [
+        59,
+        22.5
+       ],
+       [
+        55,
+        17
+       ],
+       [
+        45,
+        13
+       ],
+       [
+        42,
+        15
+       ],
+       [
+        39,
+        21
+       ],
+       [
+        36,
+        27
+       ],
+       [
+        34,
+        29
+       ],
+       [
+        32,
+        30
+       ],
+       [
+        25,
+        31
+       ],
+       [
+        16,
+        32
+       ],
+       [
+        10,
+        34
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -9,
+        37
+       ],
+       [
+        -6,
+        36.5
+       ],
+       [
+        -2,
+        36.7
+       ],
+       [
+        3,
+        41
+       ],
+       [
+        3,
+        42.5
+       ],
+       [
+        -1,
+        43.3
+       ],
+       [
+        -8,
+        43.7
+       ],
+       [
+        -9,
+        42
+       ],
+       [
+        -7,
+        41.5
+       ],
+       [
+        -9,
+        39
+       ],
+       [
+        -9,
+        37
+       ]
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "andalus",
+   "name": {
+    "en": "Umayyads of al-Andalus",
+    "ar": "أمويو الأندلس"
+   },
+   "start": 756,
+   "end": 1031,
+   "color": "#00897b",
+   "capital": {
+    "name": {
+     "en": "Cordoba",
+     "ar": "قرطبة"
+    },
+    "lat": 37.88,
+    "lon": -4.78
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "abbasid",
+   "name": {
+    "en": "Abbasid Caliphate",
+    "ar": "الخلافة العباسية"
+   },
+   "start": 750,
+   "end": 1258,
+   "color": "#2e7d32",
+   "capital": {
+    "name": {
+     "en": "Baghdad",
+     "ar": "بغداد"
+    },
+    "lat": 33.31,
+    "lon": 44.36
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       30,
+       31.5
+      ],
+      [
+       35,
+       33.5
+      ],
+      [
+       36,
+       36.5
+      ],
+      [
+       44,
+       37.2
+      ],
+      [
+       48,
+       37.5
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       35
+      ],
+      [
+       60,
+       38
+      ],
+      [
+       66,
+       38
+      ],
+      [
+       70,
+       40
+      ],
+      [
+       74,
+       40
+      ],
+      [
+       71,
+       36
+      ],
+      [
+       68,
+       32
+      ],
+      [
+       66,
+       25
+      ],
+      [
+       61,
+       25
+      ],
+      [
+       57,
+       25.5
+      ],
+      [
+       52,
+       27
+      ],
+      [
+       49,
+       30
+      ],
+      [
+       50,
+       25
+      ],
+      [
+       56,
+       26
+      ],
+      [
+       59,
+       22.5
+      ],
+      [
+       55,
+       17
+      ],
+      [
+       45,
+       13
+      ],
+      [
+       42,
+       15
+      ],
+      [
+       39,
+       21
+      ],
+      [
+       36,
+       27
+      ],
+      [
+       34,
+       29
+      ],
+      [
+       32,
+       30
+      ],
+      [
+       30,
+       31.5
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "buyid",
+   "name": {
+    "en": "Buyids",
+    "ar": "البويهيون"
+   },
+   "start": 945,
+   "end": 1055,
+   "color": "#8e24aa",
+   "capital": {
+    "name": {
+     "en": "Shiraz",
+     "ar": "شيراز"
+    },
+    "lat": 29.59,
+    "lon": 52.53
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "ghaznavid",
+   "name": {
+    "en": "Ghaznavids",
+    "ar": "الغزنويون"
+   },
+   "start": 977,
+   "end": 1186,
+   "color": "#bf8f00",
+   "capital": {
+    "name": {
+     "en": "Ghazni",
+     "ar": "غزنة"
+    },
+    "lat": 33.55,
+    "lon": 68.42
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "fatimid",
+   "name": {
+    "en": "Fatimid Caliphate",
+    "ar": "الخلافة الفاطمية"
+   },
+   "start": 909,
+   "end": 1171,
+   "color": "#6a1b9a",
+   "capital": {
+    "name": {
+     "en": "Cairo",
+     "ar": "القاهرة"
+    },
+    "lat": 30.04,
+    "lon": 31.24
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8,
+       36.5
+      ],
+      [
+       11,
+       37.2
+      ],
+      [
+       20,
+       32.5
+      ],
+      [
+       25,
+       31
+      ],
+      [
+       32,
+       30
+      ],
+      [
+       34,
+       28
+      ],
+      [
+       37,
+       22
+      ],
+      [
+       43,
+       13
+      ],
+      [
+       38,
+       18
+      ],
+      [
+       36,
+       27
+      ],
+      [
+       35,
+       33
+      ],
+      [
+       36,
+       36
+      ],
+      [
+       35,
+       36.8
+      ],
+      [
+       30,
+       36.5
+      ],
+      [
+       27,
+       36.8
+      ],
+      [
+       18,
+       37.2
+      ],
+      [
+       8,
+       36.5
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "seljuk",
+   "name": {
+    "en": "Seljuk Empire",
+    "ar": "الدولة السلجوقية"
+   },
+   "start": 1037,
+   "end": 1194,
+   "color": "#1565c0",
+   "capital": {
+    "name": {
+     "en": "Isfahan",
+     "ar": "أصفهان"
+    },
+    "lat": 32.65,
+    "lon": 51.67
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "ayyubid",
+   "name": {
+    "en": "Ayyubids",
+    "ar": "الأيوبيون"
+   },
+   "start": 1171,
+   "end": 1250,
+   "color": "#ef6c00",
+   "capital": {
+    "name": {
+     "en": "Cairo",
+     "ar": "القاهرة"
+    },
+    "lat": 30.04,
+    "lon": 31.24
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "ilkhanate",
+   "name": {
+    "en": "Mongol Ilkhanate",
+    "ar": "الدولة الإيلخانية"
+   },
+   "start": 1256,
+   "end": 1335,
+   "color": "#795548",
+   "capital": {
+    "name": {
+     "en": "Tabriz",
+     "ar": "تبريز"
+    },
+    "lat": 38.08,
+    "lon": 46.29
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "mamluk",
+   "name": {
+    "en": "Mamluk Sultanate",
+    "ar": "سلطنة المماليك"
+   },
+   "start": 1250,
+   "end": 1517,
+   "color": "#c62828",
+   "capital": {
+    "name": {
+     "en": "Cairo",
+     "ar": "القاهرة"
+    },
+    "lat": 30.04,
+    "lon": 31.24
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "delhi",
+   "name": {
+    "en": "Delhi Sultanate",
+    "ar": "سلطنة دلهي"
+   },
+   "start": 1206,
+   "end": 1526,
+   "color": "#9e9d24",
+   "capital": {
+    "name": {
+     "en": "Delhi",
+     "ar": "دلهي"
+    },
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "timurid",
+   "name": {
+    "en": "Timurid Empire",
+    "ar": "الدولة التيمورية"
+   },
+   "start": 1370,
+   "end": 1507,
+   "color": "#00838f",
+   "capital": {
+    "name": {
+     "en": "Samarkand",
+     "ar": "سمرقند"
+    },
+    "lat": 39.65,
+    "lon": 66.96
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  },
+  {
+   "id": "safavid",
+   "name": {
+    "en": "Safavid Empire",
+    "ar": "الدولة الصفوية"
+   },
+   "start": 1501,
+   "end": 1736,
+   "color": "#4527a0",
+   "capital": {
+    "name": {
+     "en": "Isfahan",
+     "ar": "أصفهان"
+    },
+    "lat": 32.65,
+    "lon": 51.67
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       44,
+       39
+      ],
+      [
+       48,
+       39
+      ],
+      [
+       52,
+       38
+      ],
+      [
+       58,
+       39
+      ],
+      [
+       61,
+       37
+      ],
+      [
+       61,
+       31
+      ],
+      [
+       62,
+       27
+      ],
+      [
+       57,
+       25.5
+      ],
+      [
+       52,
+       27
+      ],
+      [
+       49,
+       30
+      ],
+      [
+       47,
+       33
+      ],
+      [
+       44,
+       37
+      ],
+      [
+       44,
+       39
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "ottoman",
+   "name": {
+    "en": "Ottoman Empire",
+    "ar": "الدولة العثمانية"
+   },
+   "start": 1299,
+   "end": 1922,
+   "color": "#b71c1c",
+   "capital": {
+    "name": {
+     "en": "Istanbul",
+     "ar": "إسطنبول"
+    },
+    "lat": 41.01,
+    "lon": 28.98
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       16,
+       46.5
+      ],
+      [
+       19,
+       48
+      ],
+      [
+       22,
+       48.5
+      ],
+      [
+       27,
+       48
+      ],
+      [
+       30,
+       46.5
+      ],
+      [
+       30,
+       45
+      ],
+      [
+       28,
+       42
+      ],
+      [
+       26,
+       40.5
+      ],
+      [
+       24,
+       40
+      ],
+      [
+       23,
+       36.5
+      ],
+      [
+       30,
+       36.5
+      ],
+      [
+       36,
+       36.5
+      ],
+      [
+       42,
+       37
+      ],
+      [
+       44,
+       37
+      ],
+      [
+       48,
+       30
+      ],
+      [
+       50,
+       27
+      ],
+      [
+       56,
+       25
+      ],
+      [
+       59,
+       22.5
+      ],
+      [
+       44,
+       13
+      ],
+      [
+       42,
+       15
+      ],
+      [
+       38,
+       18
+      ],
+      [
+       35,
+       28
+      ],
+      [
+       32,
+       30
+      ],
+      [
+       25,
+       31
+      ],
+      [
+       20,
+       32
+      ],
+      [
+       10,
+       33
+      ],
+      [
+       10,
+       36.5
+      ],
+      [
+       18,
+       37
+      ],
+      [
+       21,
+       37
+      ],
+      [
+       28,
+       37
+      ],
+      [
+       26,
+       40
+      ],
+      [
+       18,
+       41.5
+      ],
+      [
+       13,
+       45
+      ],
+      [
+       16,
+       46.5
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "mughal",
+   "name": {
+    "en": "Mughal Empire",
+    "ar": "الإمبراطورية المغولية"
+   },
+   "start": 1526,
+   "end": 1857,
+   "color": "#ad1457",
+   "capital": {
+    "name": {
+     "en": "Delhi",
+     "ar": "دلهي"
+    },
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       68,
+       24
+      ],
+      [
+       68,
+       31
+      ],
+      [
+       70,
+       35
+      ],
+      [
+       74,
+       37
+      ],
+      [
+       77,
+       35
+      ],
+      [
+       80,
+       32
+      ],
+      [
+       85,
+       28
+      ],
+      [
+       89,
+       26
+      ],
+      [
+       92,
+       25
+      ],
+      [
+       89,
+       22
+      ],
+      [
+       84,
+       20
+      ],
+      [
+       80,
+       15
+      ],
+      [
+       77,
+       8
+      ],
+      [
+       73,
+       15
+      ],
+      [
+       70,
+       20
+      ],
+      [
+       68,
+       24
+      ]
+     ]
+    ]
+   },
+   "accuracy": "schematic peak extent"
+  },
+  {
+   "id": "saudi",
+   "name": {
+    "en": "Kingdom of Saudi Arabia",
+    "ar": "المملكة العربية السعودية"
+   },
+   "start": 1932,
+   "end": 2026,
+   "color": "#0277bd",
+   "capital": {
+    "name": {
+     "en": "Riyadh",
+     "ar": "الرياض"
+    },
+    "lat": 24.71,
+    "lon": 46.68
+   },
+   "geometry": null,
+   "accuracy": "capital only"
+  }
+ ]
+}

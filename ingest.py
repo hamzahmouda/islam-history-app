@@ -6,6 +6,7 @@
 Output: corpus/library.jsonl, loaded automatically by app.py at startup.
 """
 import json
+import os
 import re
 import sys
 from html.parser import HTMLParser
@@ -79,13 +80,88 @@ def read_text(path: Path) -> str:
         parser.feed(path.read_text(encoding="utf-8", errors="replace"))
         return "".join(parser.parts)
     if suffix == ".pdf":
-        try:
-            from pypdf import PdfReader
-        except ImportError:
-            sys.exit("PDF sources need pypdf: python -m pip install pypdf")
-        reader = PdfReader(str(path))
-        return "\n\n".join((page.extract_text() or "") for page in reader.pages)
+        return read_pdf(path)
     raise ValueError(f"Unsupported file type: {path.name}")
+
+
+def _pdf_pymupdf(path: Path) -> str:
+    try:
+        import pymupdf  # PyMuPDF (newer name; falls back to the old 'fitz' module)
+    except ImportError:
+        try:
+            import fitz as pymupdf
+        except ImportError:
+            return ""
+    doc = pymupdf.open(str(path))
+    return "\n\n".join(page.get_text("text", sort=True) for page in doc)
+
+
+def _pdf_pdfium(path: Path) -> str:
+    """pdfium is the engine inside Chrome's PDF viewer, so it sees the same text you can select."""
+    try:
+        import pypdfium2 as pdfium
+    except ImportError:
+        return ""
+    pdf = pdfium.PdfDocument(str(path))
+    parts = []
+    for page in pdf:
+        textpage = page.get_textpage()
+        parts.append(textpage.get_text_range())
+    return "\n\n".join(parts)
+
+
+def _pdf_pypdf(path: Path) -> str:
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return ""
+    reader = PdfReader(str(path))
+    return "\n\n".join((page.extract_text() or "") for page in reader.pages)
+
+
+def _pdf_ocr(path: Path) -> str:
+    """Last resort for image-only PDFs. Needs Tesseract (with Arabic data) and pytesseract."""
+    try:
+        import io
+        import pymupdf
+        import pytesseract
+        from PIL import Image
+    except ImportError:
+        print("  OCR needs: python -m pip install pymupdf pytesseract pillow  (and Tesseract itself)")
+        return ""
+    lang = os.getenv("OCR_LANG", "ara+eng")
+    doc = pymupdf.open(str(path))
+    out = []
+    for i, page in enumerate(doc, 1):
+        img = Image.open(io.BytesIO(page.get_pixmap(dpi=200).tobytes("png")))
+        try:
+            out.append(pytesseract.image_to_string(img, lang=lang))
+        except Exception as exc:  # Tesseract missing or language data missing
+            print(f"  OCR stopped: {exc}")
+            break
+        if i % 25 == 0:
+            print(f"  OCR: {i}/{len(doc)} pages")
+    return "\n\n".join(out)
+
+
+def read_pdf(path: Path) -> str:
+    """Try each reader in turn and keep the first one that finds text."""
+    for name, reader in (("PyMuPDF", _pdf_pymupdf), ("pdfium", _pdf_pdfium), ("pypdf", _pdf_pypdf)):
+        try:
+            text = reader(path)
+        except Exception as exc:
+            print(f"  {name} could not read the file: {exc}")
+            continue
+        if text.strip():
+            print(f"  text read with {name}")
+            return text
+        print(f"  {name} found no text")
+    print("  no text layer: running OCR (slow; set OCR_LANG to change the languages)")
+    return _ocr_pdf_text(path)
+
+
+def _ocr_pdf_text(path: Path) -> str:
+    return _pdf_ocr(path)
 
 
 # ---------- cleaning and chunking ----------
@@ -178,8 +254,9 @@ def build() -> int:
             available = sorted(p.name for p in SOURCES.iterdir() if p.is_file())
             sys.exit(f"  file not found: {e['file']}\n  files in data/sources/: {available}")
 
-        raw_chars = len(read_text(path))
-        text = normalize_text(read_text(path))
+        raw = read_text(path)
+        raw_chars = len(raw)
+        text = normalize_text(raw)
         if not text:
             print("  WARNING: no text extracted (scanned PDF? it needs OCR first). Skipped.")
             continue

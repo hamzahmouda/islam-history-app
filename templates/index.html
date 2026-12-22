@@ -4,122 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Islamic History Explorer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  :root{--bg:#f4f3ef;--card:#fff;--ink:#1c1f26;--muted:#6a6f7a;--line:#dedfe4;--navy:#24324d;
-        --cal:#1f7a57;--dyn:#3b6ea8;--shia:#7a4aa6;--gold:#e0a800;--warn:#8a5a00;--err:#b00020;--soft:#f0f4f2;}
+  :root{--bg:#f1f1ee;--card:#fff;--ink:#1c1f26;--muted:#687080;--line:#dcdde2;--navy:#22304b;
+        --cal:#1f7a57;--dyn:#3b6ea8;--shia:#7a4aa6;--gold:#e0a800;--warn:#8a5a00;--err:#b00020;--soft:#eef3f0}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
-  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:1240px;margin:0 auto;padding:1.1rem 1rem .4rem;flex-wrap:wrap}
-  h1{margin:0;font-size:1.45rem;letter-spacing:.2px}
-  .status{color:var(--muted);font-size:.85rem;margin-top:.15rem}
-  #langBtn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:.4rem 1rem;cursor:pointer;font:inherit}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+  .top{display:flex;align-items:center;gap:.8rem;padding:.5rem .7rem;flex:0 0 auto}
+  .brand h1{margin:0;font-size:1.15rem;white-space:nowrap}
+  .status{color:var(--muted);font-size:.78rem}
+  .search{flex:1;display:flex;max-width:620px;margin:0 auto;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+  .search input{flex:1;border:0;outline:0;padding:.5rem .9rem;font:inherit;background:transparent;min-width:0}
+  .search button{border:0;background:var(--navy);color:#fff;padding:0 1.2rem;font:inherit;cursor:pointer}
+  #langBtn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:.35rem .9rem;cursor:pointer;font:inherit;white-space:nowrap}
   #langBtn:hover{background:var(--navy);color:#fff}
-  .searchbar{display:flex;max-width:760px;margin:.6rem auto 0;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(30,40,60,.08);border:1px solid var(--line);overflow:hidden}
-  .searchbar textarea{flex:1;border:0;outline:0;resize:none;padding:.8rem 1.1rem;font:inherit;font-size:1rem;height:3.1rem;background:transparent}
-  .searchbar button{border:0;background:var(--navy);color:#fff;padding:0 1.5rem;font:inherit;cursor:pointer}
-  .layout{display:grid;grid-template-columns:1fr 230px;gap:1.1rem;max-width:1240px;margin:1.1rem auto;padding:0 1rem}
-  @media(max-width:900px){.layout{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(20,30,50,.04)}
+
+  .main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:.6rem;padding:0 .6rem .6rem}
+  .left{display:flex;flex-direction:column;gap:.6rem;min-height:0}
+  .right{display:flex;flex-direction:column;gap:.6rem;min-height:0}
 
   /* timeline */
-  .tl{padding:.75rem .8rem 1rem;direction:ltr}
-  .tl-bar{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
-  .tl-bar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.3rem .6rem;cursor:pointer;font:inherit;font-size:.86rem;min-width:2.2rem}
+  .tl{flex:0 0 auto;padding:.4rem .5rem .5rem;direction:ltr}
+  .tl-bar{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap;margin-bottom:.3rem}
+  .tl-bar button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:.2rem .5rem;cursor:pointer;font:inherit;font-size:.8rem}
   .tl-bar button:hover{background:var(--soft)}
-  .legend{margin-inline-start:auto;display:flex;gap:.7rem;font-size:.78rem;color:var(--muted);align-items:center;flex-wrap:wrap}
-  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-inline-end:.25rem}
-  .vp{overflow-x:auto;overflow-y:hidden;border-radius:10px;background:linear-gradient(#fbfbfa,#f3f4f2);border:1px solid var(--line);cursor:grab;scrollbar-width:thin}
+  .legend{margin-inline-start:auto;display:flex;gap:.6rem;font-size:.74rem;color:var(--muted);align-items:center;flex-wrap:wrap}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-inline-end:.2rem}
+  .vp{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:9px;background:linear-gradient(#fbfbfa,#f2f3f1);cursor:grab;scrollbar-width:thin}
   .vp.dragging{cursor:grabbing}
   .track{position:relative}
-  .tick{position:absolute;top:0;bottom:0;border-left:1px solid #e3e4e8}
-  .tick span{position:absolute;top:6px;left:4px;font-size:.7rem;color:var(--muted);white-space:nowrap}
-  .tick.major{border-left-color:#c9cbd2}
-  .bar{position:absolute;height:38px;border:0;border-radius:9px;color:#fff;font:inherit;font-size:.8rem;text-align:start;padding:.25rem .55rem;cursor:pointer;
-       overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:transform .12s,filter .12s}
-  .bar:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .tick{position:absolute;top:0;bottom:0;border-left:1px solid #e4e5e9}
+  .tick.major{border-left-color:#c8cad1}
+  .tick span{position:absolute;top:3px;left:3px;font-size:.66rem;color:var(--muted);white-space:nowrap}
+  .bar{position:absolute;height:32px;border:0;border-radius:7px;color:#fff;font:inherit;font-size:.76rem;text-align:start;padding:.15rem .45rem;cursor:pointer;
+       overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:filter .12s}
+  .bar:hover{filter:brightness(1.1)}
   .bar.cal{background:var(--cal)} .bar.dyn{background:var(--dyn)} .bar.shia{background:var(--shia)}
-  .bar.active{outline:3px solid var(--gold);outline-offset:1px}
-  .bar small{display:block;font-size:.68rem;opacity:.85;overflow:hidden;text-overflow:ellipsis}
-  .strip{position:absolute;left:0;right:0;height:34px;border-top:1px dashed #d4d6dc;border-bottom:1px dashed #d4d6dc;background:rgba(255,255,255,.5)}
-  .strip-label{position:absolute;left:6px;top:9px;font-size:.7rem;color:var(--muted);pointer-events:none}
-  .dot{position:absolute;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 1px #8a6a00;cursor:pointer}
-  .dot:hover{transform:scale(1.35)}
-  .context{margin-top:.55rem;min-height:1.3rem}
-  .chip{display:inline-flex;align-items:center;gap:.3rem;background:var(--soft);color:var(--cal);border-radius:999px;padding:.18rem .65rem;margin-inline-end:.35rem;font-size:.8rem}
+  .bar.active{outline:2px solid var(--gold);outline-offset:1px}
+  .bar small{display:block;font-size:.62rem;opacity:.85}
+  .strip{position:absolute;left:0;right:0;height:26px;border-top:1px dashed #d4d6dc;border-bottom:1px dashed #d4d6dc}
+  .strip-label{position:absolute;left:5px;top:5px;font-size:.66rem;color:var(--muted);pointer-events:none}
+  .dot{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 1px #8a6a00;cursor:pointer;z-index:2}
+  .cursor{position:absolute;top:0;bottom:0;width:2px;background:#d7261e;pointer-events:none;z-index:3}
+  .context{margin-top:.3rem;min-height:1.1rem}
+  .chip{display:inline-flex;align-items:center;gap:.25rem;background:var(--soft);color:var(--cal);border-radius:999px;padding:.12rem .55rem;margin-inline-end:.3rem;font-size:.76rem}
   .chip.dyn{color:var(--dyn)} .chip.shia{color:var(--shia)} .chip.focus{background:#fff6d6;color:var(--warn)}
-  .chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:.95rem;padding:0 .1rem}
+  .chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:.9rem;padding:0 .1rem}
 
-  /* detail panel */
-  .detail{display:none;padding:1rem 1.15rem;margin-top:.9rem}
+  /* map card */
+  .mapcard{flex:1;min-height:0;display:flex;flex-direction:column;padding:.4rem .5rem .5rem}
+  .mapbar{display:flex;gap:.5rem;align-items:center;margin-bottom:.35rem;direction:ltr;flex:0 0 auto}
+  .mapbar input[type=range]{flex:1}
+  .yr{font-weight:600;color:var(--navy);min-width:6.5rem;text-align:end;font-size:.85rem}
+  .snapnote{font-size:.7rem;color:var(--muted);max-width:40%;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mapwrap{position:relative;flex:1;min-height:180px}
+  #map{position:absolute;inset:0;border-radius:9px;background:#e9edf0}
+  .detail{position:absolute;top:8px;right:8px;width:min(390px,62%);max-height:calc(100% - 16px);overflow:auto;padding:.75rem .9rem;z-index:1000;display:none;box-shadow:0 6px 20px rgba(20,30,50,.18)}
   .detail.show{display:block}
-  .detail h2{margin:0;font-size:1.2rem}
-  .detail .years{color:var(--muted);font-size:.86rem;margin:.15rem 0 .55rem}
-  .detail p{line-height:1.65;margin:.4rem 0 .9rem}
-  .detail h3{font-size:.95rem;margin:1rem 0 .4rem;color:var(--navy)}
-  .actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
-  .btn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:.35rem .75rem;cursor:pointer;font:inherit;font-size:.86rem}
+  .detail h2{margin:0;font-size:1.05rem}
+  .detail .years{color:var(--muted);font-size:.8rem;margin:.1rem 0 .4rem}
+  .detail p{line-height:1.55;margin:.3rem 0 .6rem}
+  .detail h3{font-size:.86rem;margin:.7rem 0 .3rem;color:var(--navy)}
+  .actions{display:flex;gap:.35rem;flex-wrap:wrap;margin:.3rem 0}
+  .btn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:7px;padding:.3rem .65rem;cursor:pointer;font:inherit;font-size:.8rem}
   .btn:hover{background:var(--soft)}
   .btn.on{background:var(--navy);color:#fff}
   .btn.ghost{border-color:var(--line);color:var(--muted)}
-  ul.dates{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.3rem}
-  ul.dates li{background:#fafaf8;border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.88rem}
-  ul.dates b{color:var(--navy);margin-inline-end:.3rem}
-  .caliphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.35rem}
-  .caliphs button{text-align:start;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.4rem .55rem;cursor:pointer;font:inherit;font-size:.86rem}
+  ul.dates{list-style:none;padding:0;margin:0;display:grid;gap:.25rem}
+  ul.dates li{background:#fafaf8;border:1px solid var(--line);border-radius:7px;padding:.25rem .45rem;font-size:.8rem}
+  ul.dates b{color:var(--navy);margin-inline-end:.25rem}
+  .caliphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.3rem}
+  .caliphs button{text-align:start;border:1px solid var(--line);background:#fff;border-radius:7px;padding:.3rem .45rem;cursor:pointer;font:inherit;font-size:.78rem}
   .caliphs button:hover{border-color:var(--gold);background:#fffaf0}
-  .caliphs small{display:block;color:var(--muted);font-size:.72rem}
-  .books-list{display:grid;gap:.4rem}
-  .book{border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;background:#fff;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
-  .book .t{font-weight:600;font-size:.92rem}
-  .book .m{color:var(--muted);font-size:.78rem}
-  .badge{background:var(--soft);color:var(--cal);border-radius:999px;padding:.1rem .5rem;font-size:.72rem;white-space:nowrap}
-  .form{display:none;margin-top:.6rem;border:1px dashed #b9bcc6;border-radius:10px;padding:.8rem;background:#fbfbfc}
+  .caliphs small{display:block;color:var(--muted);font-size:.66rem}
+  .books-list{display:grid;gap:.3rem}
+  .book{border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;background:#fff;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+  .book .t{font-weight:600;font-size:.82rem}
+  .book .m{color:var(--muted);font-size:.72rem}
+  .badge{background:var(--soft);color:var(--cal);border-radius:999px;padding:.08rem .45rem;font-size:.66rem;white-space:nowrap}
+  .form{display:none;margin-top:.5rem;border:1px dashed #b9bcc6;border-radius:9px;padding:.6rem;background:#fbfbfc}
   .form.show{display:block}
-  .form .grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .7rem}
-  @media(max-width:700px){.form .grid{grid-template-columns:1fr}}
-  .form label{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:.2rem}
-  .form input[type=text],.form select{padding:.4rem .5rem;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:.9rem}
+  .form .grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .6rem}
+  @media(max-width:800px){.form .grid{grid-template-columns:1fr}}
+  .form label{font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;gap:.15rem}
+  .form input[type=text],.form select{padding:.3rem .4rem;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.82rem}
   .form .full{grid-column:1/-1}
-  .form .rights{flex-direction:row;align-items:flex-start;color:var(--ink);font-size:.82rem}
-  .form-status{font-size:.85rem;margin-top:.5rem;color:var(--muted)}
+  .form .inline{flex-direction:row;align-items:flex-start;color:var(--ink);font-size:.76rem}
+  .form-status{font-size:.78rem;margin-top:.35rem;color:var(--muted)}
   .form-status.err{color:var(--err)} .form-status.ok{color:var(--cal)}
 
-  /* sidebar */
-  .books-side{padding:1rem;height:fit-content}
-  .books-side h2{font-size:1rem;margin:0 0 .6rem}
-  .books-side label{display:block;padding:.45rem 0;cursor:pointer}
-  .books-side small{color:var(--muted);display:block;font-size:.75rem}
-  .books-side select{width:100%;padding:.4rem;font:inherit;margin-top:.3rem;border:1px solid var(--line);border-radius:7px}
-
-  /* results */
-  .notice{font-size:.86rem;color:var(--warn);margin:.8rem 0 0}
-  .answer{white-space:pre-wrap;padding:1rem 1.1rem;margin-top:.8rem;line-height:1.6}
+  /* right column */
+  .side{flex:0 0 auto;max-height:44%;overflow:auto;padding:.6rem .7rem}
+  .side h2{font-size:.95rem;margin:0 0 .4rem}
+  .side label{display:block;padding:.2rem 0;cursor:pointer;font-size:.82rem}
+  .side small{color:var(--muted);display:block;font-size:.7rem}
+  .side select{width:100%;padding:.3rem;font:inherit;margin-top:.2rem;border:1px solid var(--line);border-radius:6px}
+  .sec{font-size:.78rem;color:var(--navy);font-weight:600;margin:.5rem 0 .25rem}
+  .emp{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.12rem .5rem;margin:.1rem;cursor:pointer;font:inherit;font-size:.74rem}
+  .emp i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .emp:hover{background:var(--soft)}
+  .emp.on{border-color:var(--navy);font-weight:600}
+  .answers{flex:1;min-height:0;overflow:auto;padding:.6rem .7rem}
+  .notice{font-size:.8rem;color:var(--warn);margin:.2rem 0}
+  .answer{white-space:pre-wrap;line-height:1.5;font-size:.9rem;margin-top:.4rem}
   .answer.error{color:var(--err)}
-  .terms{font-size:.8rem;color:var(--muted);margin-top:.4rem}
-  .source{padding:.75rem .95rem;margin:.7rem 0;border-inline-start:4px solid var(--cal)}
-  .source h3{font-size:1rem;margin:0 0 .2rem}
-  .source .meta{font-size:.78rem;color:var(--muted)}
-  .source p{margin:.5rem 0;line-height:1.65}
-  .source .cite{font-size:.75rem;color:var(--muted)}
+  .terms{font-size:.74rem;color:var(--muted);margin-top:.3rem}
+  .source{padding:.5rem .6rem;margin:.5rem 0;border-inline-start:3px solid var(--cal)}
+  .source h3{font-size:.86rem;margin:0 0 .15rem}
+  .source .meta{font-size:.7rem;color:var(--muted)}
+  .source p{margin:.3rem 0;line-height:1.5;font-size:.84rem}
+  .source .cite{font-size:.66rem;color:var(--muted)}
+  .mapcard.off{display:none}
+  #detailSlot{flex:0 0 auto;position:relative}
+  #detailSlot .detail{position:static;width:100%;max-height:36vh;box-shadow:none;margin-top:.4rem}
+  .person{padding:.6rem .7rem;margin-bottom:.5rem;border-inline-start:3px solid var(--gold)}
+  .person h3{margin:0 0 .15rem;font-size:.92rem}
+  .person .meta{font-size:.74rem;color:var(--muted)}
+  .person ul{margin:.3rem 0;padding-inline-start:1.1rem;font-size:.8rem}
+  .person .sec{margin-top:.4rem}
+  .cvrows{display:grid;gap:.25rem;margin:.3rem 0 .5rem}
+  .cvrow{display:flex;gap:.6rem;font-size:.8rem;border-bottom:1px dotted var(--line);padding:.15rem 0}
+  .cvrow .k{color:var(--muted);min-width:5.5rem}
+  .cvrow .v{font-weight:600}
+  .person ul.books{margin:.2rem 0 .4rem;padding-inline-start:1.1rem;font-size:.78rem}
+  .cvover{position:fixed;inset:0;background:rgba(18,26,38,.55);z-index:5000;display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+  .cvbox{background:#fff;border-radius:14px;width:min(1040px,96vw);max-height:94vh;overflow:auto;padding:1.2rem 1.5rem 1.5rem;box-shadow:0 12px 40px rgba(0,0,0,.3);position:relative}
+  .cvbox h2{margin:0 2rem .1rem 0;font-size:1.5rem}
+  .cvbox .sub{color:var(--muted);font-size:.9rem;margin-bottom:.8rem}
+  .cvclose{position:absolute;top:.7rem;right:.8rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.25rem .7rem;cursor:pointer;font:inherit}
+  .cvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.45rem;margin-bottom:.4rem}
+  .cvfact{border:1px solid var(--line);border-radius:9px;padding:.45rem .6rem;background:#fbfbf9}
+  .cvfact .k{font-size:.72rem;color:var(--muted)}
+  .cvfact .v{font-size:.9rem;font-weight:600;line-height:1.35}
+  .cvbox h3{color:var(--navy);font-size:1rem;margin:1.1rem 0 .35rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+  .cvbox ul{margin:.2rem 0;padding-inline-start:1.2rem;line-height:1.55}
+  .cvtl{list-style:none;padding:0;margin:0}
+  .cvtl li{display:flex;gap:.7rem;padding:.3rem 0;border-bottom:1px dotted var(--line)}
+  .cvtl b{min-width:3.5rem;color:var(--cal)}
+  .cvbox p{line-height:1.6}
+  .cvdraft{color:var(--warn);font-size:.82rem;margin-top:1rem}
   .hidden{display:none!important}
+
+  @media(max-width:900px){
+    html,body{height:auto;overflow:auto}
+    .main{grid-template-columns:1fr}
+    .mapwrap{height:340px;flex:none}
+    .side,.answers{max-height:none;overflow:visible}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1 data-k="title">Islamic History Explorer</h1>
-    <div class="status" id="status"></div>
+<header class="top">
+  <div class="brand"><h1 data-k="title">Islamic History Explorer</h1><div class="status" id="status"></div></div>
+  <div class="search">
+    <input id="question" data-k="placeholder" placeholder="Search, ask...">
+    <button id="ask" type="button" data-k="ask">Ask</button>
   </div>
   <button id="langBtn" type="button">العربية</button>
 </header>
 
-<div class="searchbar card" style="border-radius:999px">
-  <textarea id="question" dir="auto" data-k="placeholder" placeholder="Search, ask..."></textarea>
-  <button id="ask" type="button" data-k="ask">Ask</button>
-</div>
-
-<div class="layout">
-  <main>
+<div class="main">
+  <div class="left">
     <section class="card tl">
       <div class="tl-bar">
         <button type="button" id="btnLeft" data-k="left">◀</button>
@@ -137,34 +185,55 @@
       </div>
       <div class="vp" id="vp"><div class="track" id="track"></div></div>
       <div class="context" id="context"></div>
-      <div class="detail card" id="detail"></div>
+    </section>
+    <div id="detailSlot"></div>
+
+    <section class="card mapcard" id="mapcard">
+      <div class="mapbar">
+        <button type="button" id="mapToggle" class="btn">Hide map</button>
+        <button type="button" id="playBtn" class="btn">▶</button>
+        <input type="range" id="yearSlider" min="200" max="2026" value="661" step="1">
+        <span class="yr" id="yearLabel">661 CE</span>
+        <span class="snapnote" id="snapNote"></span>
+      </div>
+      <div class="mapwrap" id="mapwrap">
+        <div id="map"></div>
+        <div class="detail card" id="detail"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="right">
+    <section class="card side">
+      <h2 data-k="books">Islamic books</h2>
+      <label><input type="checkbox" class="cat" value="sunnah" checked> <span data-k="sunnah">Sunnah</span><small data-k="sunnahNote">hadith collections</small></label>
+      <label><input type="checkbox" class="cat" value="shia" checked> <span data-k="shia">Shia</span><small data-k="shiaNote">no Shia books added yet</small></label>
+      <label><input type="checkbox" class="cat" value="history" checked> <span data-k="history">History</span><small data-k="historyNote">history and studies</small></label>
+      <label style="margin-top:.4rem"><span data-k="language">Language</span>
+        <select id="lang"><option value="all">All</option><option value="en">English</option><option value="ar">العربية</option></select>
+      </label>
+      <div class="sec" id="secCal"></div>
+      <select id="caliphSelect"></select>
+      <div class="sec" id="secActive"></div>
+      <div id="activeList"></div>
+      <div class="sec" id="secAll"></div>
+      <div id="allList"></div>
     </section>
 
-    <div id="notice" class="notice hidden"></div>
-    <div id="terms" class="terms hidden"></div>
-    <div id="answer" class="answer card hidden" dir="auto"></div>
-    <div id="sources"></div>
-  </main>
-
-  <aside class="card books-side">
-    <h2 data-k="books">Islamic books</h2>
-    <label><input type="checkbox" class="cat" value="sunnah" checked> <span data-k="sunnah">Sunnah</span><small data-k="sunnahNote">hadith collections</small></label>
-    <label><input type="checkbox" class="cat" value="shia" checked> <span data-k="shia">Shia</span><small data-k="shiaNote">no Shia books added yet</small></label>
-    <label><input type="checkbox" class="cat" value="history" checked> <span data-k="history">History</span><small data-k="historyNote">history and studies</small></label>
-    <label style="margin-top:.8rem"><span data-k="language">Language</span>
-      <select id="lang">
-        <option value="all">All</option>
-        <option value="en">English</option>
-        <option value="ar">العربية</option>
-      </select>
-    </label>
+    <section class="card answers" id="answers">
+      <div id="person" class="card person hidden"></div>
+      <div id="notice" class="notice hidden"></div>
+      <div id="terms" class="terms hidden"></div>
+      <div id="answer" class="answer hidden" dir="auto"></div>
+      <div id="sources"></div>
+    </section>
   </aside>
 </div>
 
 <script>
 const NOW = 2026;
 const PX_BASE = 1.3;
-const CAL_TOP = 30, ROW_H = 46, STRIP_H = 34;
+const CAL_TOP = 24, ROW_H = 36, STRIP_H = 26;
 const KINDS = ["primary","classical-history","hadith","tafsir","academic-study","modern-history"];
 const T = {
   en:{title:"Islamic History Explorer",placeholder:"Search, ask...",ask:"Ask",left:"◀",right:"▶",now:"Now",prophet:"Prophet",
@@ -173,55 +242,58 @@ const T = {
       history:"History",historyNote:"history and studies",language:"Language",
       showDates:"Show key dates on timeline",hideDates:"Hide key dates",keyDates:"Key dates",caliphsTitle:"Caliphs (click to focus the search)",
       booksTitle:"Books about this period",noBooks:"No book in the library covers this period yet.",
-      addBook:"Add a book for this period",closeForm:"Close form",bookFile:"Book file (.pdf, .html, .txt, .md)",
-      bookTitle:"Title",bookAuthor:"Author",bookEdition:"Edition (optional)",bookLang:"Language",bookTradition:"Tradition",
-      bookKind:"Type",bookRights:"I confirm I have the right to use this file (I own it, it is public domain, or its license allows it).",
+      addBook:"Add a book for this period",bookFile:"Book file (.pdf, .html, .txt, .md)",bookTitle:"Title",bookAuthor:"Author",
+      bookEdition:"Edition (optional)",bookLang:"Language",bookTradition:"Tradition",bookKind:"Type",
+      bookRights:"I confirm I have the right to use this file (I own it, it is public domain, or its license allows it).",
       bookTag:"Tag it for this period",bookSubmit:"Add to library",indexing:"Indexing the library... this can take a minute.",
       added:"Added. The library now has {n} passages.",needFile:"Choose a file.",needFields:"Fill in the title and author.",
       needRights:"Please confirm the rights checkbox.",tagged:"tagged for this period",passages:"passages",
       eraChip:"Era",focusChip:"Focus",searched:"Searched for",noMatch:"No passages match this question in the selected books.",
-      noCat:"No book category selected. Tick at least one on the right.",generated:"Answer written by the local model from the passages below.",
+      noCat:"No book category selected. Tick at least one on the left.",generated:"Answer written by the local model from the passages below.",
       passagesOnly:"Showing matching passages (no generated answer).",verified:"verified",match:"match",
-      offline:"Server not reachable",aiOn:"AI answers enabled",aiOff:"passages only",ceLabel:"CE",
-      jesus:"Jesus' birth ≈ 0 CE",modelOff:"The local AI model is not running. Start Ollama and ask again. The matching passages are listed below.",
-      focus:"Focus",close:"Close",eventsCount:"dates"},
+      offline:"Server not reachable",aiOn:"AI answers enabled",aiOff:"passages only",ceLabel:"CE",close:"Close",
+      activeTitle:"Active at this year",allTitle:"All empires",mapNone:"No empire of this list is active at this year.",
+      snapOn:"Boundaries: historical-basemaps, snapshot {y}",snapOff:"Schematic boundaries (approximate). Add data/maps files for real borders.",
+      noMap:"The map could not load. Check the internet connection.",cap:"capital",play:"▶",pause:"❚❚",caliphsList:"Caliph profiles",pickCaliph:"Choose a caliph…",cvTag:"Caliph profile",reign:"Reign",death:"Death",capital:"Capital",unverified:"not yet verified",draftNote:"Draft: check the dates against a reference before publishing.",evidence:"Evidence in the library",focusCaliph:"Focus the search on this caliph",showMap:"Show map",hideMap:"Hide map",showOnMap:"Show on map",personTitle:"mentions in the library",mentions:"mentions",books:"books",sayings:"sayings (with a saying word nearby)",topHadith:"Passages where they are quoted or narrated"},
   ar:{title:"مستكشف التاريخ الإسلامي",placeholder:"ابحث، اسأل...",ask:"اسأل",left:"◀",right:"▶",now:"الآن",prophet:"النبي",
       zoomIn:"+",zoomOut:"−",lgCal:"الخلافات",lgDyn:"الدول والأسر",lgShia:"الشيعة",lgDate:"تاريخ مهم",
       books:"الكتب الإسلامية",sunnah:"السنة",sunnahNote:"كتب الحديث",shia:"الشيعة",shiaNote:"لم تُضف كتب شيعية بعد",
       history:"التاريخ",historyNote:"كتب التاريخ والدراسات",language:"اللغة",
       showDates:"إظهار التواريخ المهمة على الخط الزمني",hideDates:"إخفاء التواريخ المهمة",keyDates:"التواريخ المهمة",caliphsTitle:"الخلفاء (اضغط لتركيز البحث)",
       booksTitle:"كتب عن هذه الحقبة",noBooks:"لا يوجد في المكتبة كتاب يغطي هذه الحقبة بعد.",
-      addBook:"إضافة كتاب عن هذه الحقبة",closeForm:"إغلاق النموذج",bookFile:"ملف الكتاب (pdf، html، txt، md)",
-      bookTitle:"العنوان",bookAuthor:"المؤلف",bookEdition:"الطبعة (اختياري)",bookLang:"اللغة",bookTradition:"المذهب",
-      bookKind:"النوع",bookRights:"أؤكد أن لديّ حق استخدام هذا الملف (أملكه، أو هو في الملك العام، أو يسمح ترخيصه بذلك).",
+      addBook:"إضافة كتاب عن هذه الحقبة",bookFile:"ملف الكتاب (pdf، html، txt، md)",bookTitle:"العنوان",bookAuthor:"المؤلف",
+      bookEdition:"الطبعة (اختياري)",bookLang:"اللغة",bookTradition:"المذهب",bookKind:"النوع",
+      bookRights:"أؤكد أن لديّ حق استخدام هذا الملف (أملكه، أو هو في الملك العام، أو يسمح ترخيصه بذلك).",
       bookTag:"إضافته لهذه الحقبة",bookSubmit:"إضافة إلى المكتبة",indexing:"جارٍ فهرسة المكتبة... قد يستغرق ذلك دقيقة.",
       added:"تمت الإضافة. تحتوي المكتبة الآن على {n} مقطعاً.",needFile:"اختر ملفاً.",needFields:"أدخل العنوان والمؤلف.",
       needRights:"يرجى تأكيد خانة الحقوق.",tagged:"مُدرج لهذه الحقبة",passages:"مقطعاً",
       eraChip:"الحقبة",focusChip:"التركيز",searched:"تم البحث عن",noMatch:"لا توجد نصوص مطابقة لهذا السؤال في الكتب المختارة.",
-      noCat:"لم تُختر أي فئة من الكتب. فعّل واحدة على اليمين على الأقل.",generated:"إجابة كتبها النموذج المحلي من المقاطع أدناه.",
+      noCat:"لم تُختر أي فئة من الكتب. فعّل واحدة على اليسار على الأقل.",generated:"إجابة كتبها النموذج المحلي من المقاطع أدناه.",
       passagesOnly:"عرض المقاطع المطابقة (بدون إجابة مولّدة).",verified:"موثّق",match:"التطابق",
-      offline:"الخادم غير متاح",aiOn:"الإجابات الذكية مفعّلة",aiOff:"المقاطع فقط",ceLabel:"م",
-      jesus:"ميلاد عيسى ≈ 0 م",modelOff:"نموذج الذكاء المحلي غير مشغّل. شغّل Ollama ثم اسأل مجدداً. المقاطع المطابقة معروضة أدناه.",
-      focus:"تركيز",close:"إغلاق",eventsCount:"تاريخاً"}
+      offline:"الخادم غير متاح",aiOn:"الإجابات الذكية مفعّلة",aiOff:"المقاطع فقط",ceLabel:"م",close:"إغلاق",
+      activeTitle:"نشطة في هذه السنة",allTitle:"جميع الدول",mapNone:"لا توجد دولة من هذه القائمة نشطة في هذه السنة.",
+      snapOn:"الحدود: historical-basemaps، لقطة {y}",snapOff:"حدود تخطيطية تقريبية. أضف ملفات إلى data/maps لحدود حقيقية.",
+      noMap:"تعذّر تحميل الخريطة. تحقّق من الاتصال بالإنترنت.",cap:"العاصمة",play:"▶",pause:"❚❚",caliphsList:"ملفات الخلفاء",pickCaliph:"اختر خليفة…",cvTag:"ملف خليفة",reign:"مدة الحكم",death:"الوفاة",capital:"العاصمة",unverified:"لم يُتحقق بعد",draftNote:"مسودة: تحقّق من التواريخ من مرجع قبل النشر.",evidence:"أدلة في المكتبة",focusCaliph:"ركّز البحث على هذا الخليفة",showMap:"إظهار الخريطة",hideMap:"إخفاء الخريطة",showOnMap:"إظهار على الخريطة",personTitle:"ذكر في المكتبة",mentions:"مرة",books:"كتب",sayings:"أقوال (مع كلمة قول قريبة)",topHadith:"مقاطع يُقتبس فيها أو يُروى عنه"}
 };
 
-let DATA=null, lang="en", zoom=1, eraId=null, showDates=false, focusTerm="", focusLabel="";
+let DATA=null, EMP=null, lang="en", zoom=1, eraId=null, showDates=false, focusTerm="", focusLabel="";
+let mapObj=null, mapLayer=null, mapYear=661, playTimer=null, mapVisible=true;
 const $ = id => document.getElementById(id);
-const t = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] || k);
+const t = k => (T[lang][k] !== undefined ? T[lang][k] : (T.en[k] !== undefined ? T.en[k] : k));
 const txt = o => (o && (o[lang] || o.en)) || "";
 const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; };
 const pxPerYear = () => PX_BASE * zoom;
 const xOf = y => (NOW - y) * pxPerYear() + 30;
 const allItems = () => [...DATA.eras, ...DATA.dynasties];
 const findItem = id => allItems().find(x => x.id === id);
+const empName = e => txt(e.name);
+const empActive = y => EMP.empires.filter(e => e.start <= y && y <= e.end);
 
-// Greedy lane packing: items that overlap in time go to different rows.
 function packRows(items){
-  const sorted = [...items].sort((a,b)=>a.start-b.start);
-  const rowEnds = [], rowOf = {};
+  const sorted=[...items].sort((a,b)=>a.start-b.start), rowEnds=[], rowOf={};
   for (const it of sorted){
     let r = rowEnds.findIndex(end => end <= it.start);
-    if (r === -1){ r = rowEnds.length; rowEnds.push(it.end); } else { rowEnds[r] = it.end; }
+    if (r === -1){ r = rowEnds.length; rowEnds.push(it.end); } else rowEnds[r] = it.end;
     rowOf[it.id] = r;
   }
   return { rowOf, rows: Math.max(1, rowEnds.length) };
@@ -232,16 +304,16 @@ async function init(){
     const [h, tl] = await Promise.all([fetch("/api/health").then(r=>r.json()), fetch("/api/timeline").then(r=>r.json())]);
     DATA = tl; $("status").dataset.health = JSON.stringify(h);
   }catch(e){ $("status").textContent = t("offline"); return; }
-  bindUi(); applyLang(); renderTimeline(true);
+  bindUi(); applyLang(); renderTimeline(true); initMap(); loadCaliphList();
 }
 
-async function refreshHealth(){
-  try{ const h = await fetch("/api/health").then(r=>r.json()); $("status").dataset.health = JSON.stringify(h); }catch(e){}
-  updateStatus();
-}
 function updateStatus(){
   const h = JSON.parse($("status").dataset.health || "{}");
   $("status").textContent = `${h.documents||0} ${t("passages")} · ${h.llm_backend==="ollama" ? t("aiOn") : t("aiOff")}`;
+}
+async function refreshHealth(){
+  try{ $("status").dataset.health = JSON.stringify(await fetch("/api/health").then(r=>r.json())); }catch(e){}
+  updateStatus();
 }
 
 function applyLang(){
@@ -254,78 +326,68 @@ function applyLang(){
   $("langBtn").textContent = lang === "en" ? "العربية" : "English";
   updateStatus();
   if (DATA){ renderTimeline(false); renderContext(); if (eraId) showDetail(eraId); }
+  $("mapToggle").textContent = mapVisible ? t("hideMap") : t("showMap");
+  syncMap();
 }
 
 // ---------- timeline ----------
 function renderTimeline(initial){
-  const vp = $("vp"), track = $("track");
+  const vp=$("vp"), track=$("track");
   const oldW = track.offsetWidth || 1, ratio = vp.scrollLeft / oldW;
   const cal = packRows(DATA.eras), dyn = packRows(DATA.dynasties);
   const stripTop = CAL_TOP + cal.rows * ROW_H + 4;
-  const dynTop = stripTop + STRIP_H + 14;
-  const height = dynTop + dyn.rows * ROW_H + 8;
-  const width = xOf(0) + 140;
-  const ppy = pxPerYear();
-  track.style.width = width + "px";
-  track.style.height = height + "px";
+  const dynTop = stripTop + STRIP_H + 10;
+  const height = dynTop + dyn.rows * ROW_H + 6;
+  const width = xOf(0) + 140, ppy = pxPerYear();
+  track.style.width = width + "px"; track.style.height = height + "px";
   track.replaceChildren();
 
-  // ruler
   const step = ppy >= 4 ? 25 : ppy >= 1.5 ? 50 : 100;
   for (let y = 0; y <= 2000; y += step){
     const tick = el("div", "tick" + (y % 100 === 0 ? " major" : ""));
-    tick.style.left = xOf(y) + "px";
-    tick.style.height = (height) + "px";
+    tick.style.left = xOf(y) + "px"; tick.style.height = height + "px";
     tick.append(el("span", "", lang === "ar" ? `${y} ${t("ceLabel")}` : `${y}`));
     track.append(tick);
   }
-  // strip for key dates
-  const strip = el("div", "strip"); strip.style.top = stripTop + "px";
-  strip.append(el("span", "strip-label", t("lgDate")));
+  const strip = el("div", "strip"); strip.style.top = stripTop + "px"; strip.append(el("span", "strip-label", t("lgDate")));
   track.append(strip);
 
   DATA.eras.forEach(e => addBar(e, CAL_TOP + cal.rowOf[e.id] * ROW_H, "cal"));
   DATA.dynasties.forEach(d => addBar(d, dynTop + dyn.rowOf[d.id] * ROW_H, "dyn"));
 
-  // key-date dots: only for the selected era, and only when requested
   if (eraId && showDates){
     const item = findItem(eraId);
-    (item && item.events || []).forEach(ev => {
+    ((item && item.events) || []).forEach(ev => {
       const dot = el("i", "dot");
-      dot.style.left = xOf(ev.y) + "px";
+      dot.style.left = xOf(ev.y) + "px"; dot.style.top = (stripTop + 6) + "px";
       dot.title = `${ev.y} · ${txt(ev)}`;
       dot.onclick = (e) => { e.stopPropagation(); showDetail(eraId, ev.y); };
       track.append(dot);
     });
   }
-
+  const cur = el("div", "cursor"); cur.style.left = xOf(mapYear) + "px"; cur.style.height = height + "px";
+  track.append(cur);
+  track.onclick = (e) => { const r = track.getBoundingClientRect(); setYear(NOW - (e.clientX - r.left - 30) / pxPerYear()); };
   vp.scrollLeft = initial ? Math.max(0, xOf(600) - vp.clientWidth * 0.5) : ratio * width;
 }
 
 function addBar(item, top, kind){
-  const track = $("track");
-  const left = xOf(item.end);
-  const w = Math.max((item.end - item.start) * pxPerYear(), 72);
+  const left = xOf(item.end), w = Math.max((item.end - item.start) * pxPerYear(), 60);
   const bar = el("button", `bar ${kind}` + (item.tradition === "shia" ? " shia" : "") + (item.id === eraId ? " active" : ""));
   bar.type = "button";
-  bar.style.left = left + "px";
-  bar.style.width = w + "px";
-  bar.style.top = top + "px";
+  bar.style.left = left + "px"; bar.style.width = w + "px"; bar.style.top = top + "px";
   bar.title = `${txt(item.name)} (${item.start}–${item.end})`;
   bar.append(document.createTextNode(txt(item.name)));
-  if (w > 120) bar.append(el("small", "", `${item.start}–${item.end}`));
+  if (w > 110) bar.append(el("small", "", `${item.start}–${item.end}`));
   bar.onclick = (ev) => { ev.stopPropagation(); selectEra(item.id); };
-  track.append(bar);
+  $("track").append(bar);
 }
 
-// Zoom so the whole period fits the screen, then centre it.
 function focusEra(item){
-  const vp = $("vp");
-  const want = (vp.clientWidth * 0.55) / Math.max(1, item.end - item.start);
-  zoom = Math.min(10, Math.max(0.5, want / PX_BASE));
+  const vp=$("vp");
+  zoom = Math.min(10, Math.max(0.5, ((vp.clientWidth * 0.55) / Math.max(1, item.end - item.start)) / PX_BASE));
   renderTimeline(false);
-  const centre = xOf((item.start + item.end) / 2);
-  vp.scrollTo({ left: Math.max(0, centre - vp.clientWidth / 2), behavior: "smooth" });
+  vp.scrollTo({ left: Math.max(0, xOf((item.start + item.end) / 2) - vp.clientWidth / 2), behavior: "smooth" });
 }
 
 function selectEra(id){
@@ -333,22 +395,20 @@ function selectEra(id){
   if (!item) return;
   if (eraId !== id) showDates = false;
   eraId = id;
+  mapYear = Math.round((item.start + item.end) / 2);
   focusEra(item);
+  syncMap();
   showDetail(id);
   renderContext();
 }
 
-// ---------- detail ----------
+// ---------- detail overlay (on the map) ----------
 function showDetail(id, year){
-  const item = findItem(id);
-  const box = $("detail");
+  const item = findItem(id), box = $("detail");
   if (!item){ box.classList.remove("show"); return; }
   if (year !== undefined) showDates = true;
   box.replaceChildren();
-
-  box.append(el("h2", "", txt(item.name)));
-  box.append(el("div", "years", `${item.start}–${item.end} ${t("ceLabel")}`));
-  box.append(el("p", "", txt(item.summary)));
+  box.append(el("h2", "", txt(item.name)), el("div", "years", `${item.start}–${item.end} ${t("ceLabel")}`), el("p", "", txt(item.summary)));
 
   const actions = el("div", "actions");
   if (item.events && item.events.length){
@@ -357,6 +417,13 @@ function showDetail(id, year){
     b.onclick = () => { showDates = !showDates; renderTimeline(false); showDetail(id); };
     actions.append(b);
   }
+  const onMap = el("button", "btn", t("showOnMap")); onMap.type = "button";
+  onMap.onclick = () => {
+    setMapVisible(true);
+    const e = EMP && EMP.empires.find(x => x.id === id);
+    if (e && mapObj) mapObj.flyTo([e.capital.lat, e.capital.lon], 4);
+  };
+  actions.append(onMap);
   const addB = el("button", "btn", t("addBook")); addB.type = "button";
   actions.append(addB);
   box.append(actions);
@@ -365,28 +432,24 @@ function showDetail(id, year){
     box.append(el("h3", "", `${t("keyDates")} (${item.events.length})`));
     const ul = el("ul", "dates");
     item.events.forEach(ev => {
-      const li = el("li");
-      const b = el("b", "", `${ev.y}`);
-      li.append(b, document.createTextNode(" " + txt(ev)));
+      const li = el("li"); li.append(el("b", "", `${ev.y}`), document.createTextNode(" " + txt(ev)));
       if (year === ev.y) li.style.background = "#fff6d6";
       ul.append(li);
     });
     box.append(ul);
   }
-
   if (item.caliphs && item.caliphs.length){
     box.append(el("h3", "", t("caliphsTitle")));
     const grid = el("div", "caliphs");
     item.caliphs.forEach(c => {
       const b = el("button"); b.type = "button";
       b.append(document.createTextNode(txt(c)), el("small", "", c.years));
-      b.onclick = () => setFocus(c.s, txt(c));
+      b.onclick = () => openProfile(c.s);
       grid.append(b);
     });
     box.append(grid);
   }
-
-  const booksH = el("h3", "", t("booksTitle")); box.append(booksH);
+  box.append(el("h3", "", t("booksTitle")));
   const booksBox = el("div", "books-list"); booksBox.textContent = "…";
   box.append(booksBox);
   loadPeriodBooks(id, booksBox);
@@ -395,11 +458,11 @@ function showDetail(id, year){
   box.append(form);
   addB.onclick = () => form.classList.toggle("show");
 
-  const close = el("button", "btn ghost", t("close")); close.type = "button";
-  close.style.marginTop = ".9rem";
+  const close = el("button", "btn ghost", t("close")); close.type = "button"; close.style.marginTop = ".6rem";
   close.onclick = () => { eraId = null; showDates = false; box.classList.remove("show"); renderTimeline(false); renderContext(); };
   box.append(close);
   box.classList.add("show");
+  placeDetail();
 }
 
 async function loadPeriodBooks(id, container){
@@ -419,28 +482,20 @@ async function loadPeriodBooks(id, container){
 }
 
 function buildAddForm(era){
-  const wrap = el("div", "form");
-  const grid = el("div", "grid");
-  const file = el("input"); file.type = "file"; file.accept = ".pdf,.html,.htm,.txt,.md"; file.name = "file";
-  const title = el("input"); title.type = "text"; title.name = "title";
-  const author = el("input"); author.type = "text"; author.name = "author";
-  const edition = el("input"); edition.type = "text"; edition.name = "edition";
-  const lsel = el("select"); lsel.name = "lang";
-  [["en","English"],["ar","العربية"]].forEach(([v,l]) => { const o = el("option","",l); o.value = v; lsel.append(o); });
-  const tsel = el("select"); tsel.name = "tradition";
-  [["sunni","Sunni / سنة"],["shia","Shia / شيعة"],["shared","Shared / مشترك"],["academic","Academic / دراسات"]].forEach(([v,l]) => { const o = el("option","",l); o.value = v; tsel.append(o); });
-  const ksel = el("select"); ksel.name = "kind";
-  KINDS.forEach(k => { const o = el("option","",k); o.value = k; ksel.append(o); });
-  const tagLbl = el("label", "rights"); const tag = el("input"); tag.type = "checkbox"; tag.checked = !!era; tag.name = "tag";
-  tagLbl.append(tag, document.createTextNode(" " + t("bookTag")));
-  const rightsLbl = el("label", "rights full"); const rights = el("input"); rights.type = "checkbox"; rights.name = "rights";
-  rightsLbl.append(rights, document.createTextNode(" " + t("bookRights")));
-
-  const fields = [
-    [t("bookFile"), file, "full"], [t("bookTitle"), title], [t("bookAuthor"), author],
-    [t("bookEdition"), edition], [t("bookLang"), lsel], [t("bookTradition"), tsel], [t("bookKind"), ksel],
-  ];
-  fields.forEach(([label, input, cls]) => {
+  const wrap = el("div", "form"), grid = el("div", "grid");
+  const file = el("input"); file.type = "file"; file.accept = ".pdf,.html,.htm,.txt,.md";
+  const title = el("input"); title.type = "text";
+  const author = el("input"); author.type = "text";
+  const edition = el("input"); edition.type = "text";
+  const lsel = el("select"); [["en","English"],["ar","العربية"]].forEach(([v,l]) => { const o = el("option","",l); o.value = v; lsel.append(o); });
+  const tsel = el("select"); [["sunni","Sunni"],["shia","Shia"],["shared","Shared"],["academic","Academic"]].forEach(([v,l]) => { const o = el("option","",l); o.value = v; tsel.append(o); });
+  const ksel = el("select"); KINDS.forEach(k => { const o = el("option","",k); o.value = k; ksel.append(o); });
+  const tag = el("input"); tag.type = "checkbox"; tag.checked = !!era;
+  const rights = el("input"); rights.type = "checkbox";
+  const tagLbl = el("label", "inline"); tagLbl.append(tag, document.createTextNode(" " + t("bookTag")));
+  const rightsLbl = el("label", "inline full"); rightsLbl.append(rights, document.createTextNode(" " + t("bookRights")));
+  [[t("bookFile"), file, "full"], [t("bookTitle"), title], [t("bookAuthor"), author], [t("bookEdition"), edition],
+   [t("bookLang"), lsel], [t("bookTradition"), tsel], [t("bookKind"), ksel]].forEach(([label, input, cls]) => {
     const l = el("label", cls || ""); l.append(document.createTextNode(label), input); grid.append(l);
   });
   grid.append(tagLbl, rightsLbl);
@@ -448,29 +503,25 @@ function buildAddForm(era){
   const submit = el("button", "btn", t("bookSubmit")); submit.type = "button";
   submit.onclick = async () => {
     status.className = "form-status";
-    if (!file.files.length){ status.textContent = t("needFile"); status.classList.add("err"); return; }
-    if (!title.value.trim() || !author.value.trim()){ status.textContent = t("needFields"); status.classList.add("err"); return; }
-    if (!rights.checked){ status.textContent = t("needRights"); status.classList.add("err"); return; }
+    const fail = (msg) => { status.textContent = msg; status.classList.add("err"); };
+    if (!file.files.length) return fail(t("needFile"));
+    if (!title.value.trim() || !author.value.trim()) return fail(t("needFields"));
+    if (!rights.checked) return fail(t("needRights"));
     const fd = new FormData();
-    fd.append("file", file.files[0]);
-    fd.append("title", title.value.trim());
-    fd.append("author", author.value.trim());
-    fd.append("edition", edition.value.trim());
-    fd.append("lang", lsel.value);
-    fd.append("tradition", tsel.value);
-    fd.append("kind", ksel.value);
-    fd.append("rights", "yes");
+    fd.append("file", file.files[0]); fd.append("title", title.value.trim()); fd.append("author", author.value.trim());
+    fd.append("edition", edition.value.trim()); fd.append("lang", lsel.value); fd.append("tradition", tsel.value);
+    fd.append("kind", ksel.value); fd.append("rights", "yes");
     if (tag.checked && era) fd.append("era", era);
     submit.disabled = true; status.textContent = t("indexing");
     try{
       const res = await fetch("/api/books", { method: "POST", body: fd });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Upload failed");
-      status.textContent = t("added").replace("{n}", data.passages);
-      status.classList.add("ok");
+      status.textContent = t("added").replace("{n}", data.passages); status.classList.add("ok");
       await refreshHealth();
-      if (eraId) { const box = $("detail").querySelector(".books-list"); if (box) loadPeriodBooks(eraId, box); }
-    }catch(err){ status.textContent = err.message; status.classList.add("err"); }
+      const box = $("detail").querySelector(".books-list");
+      if (box && eraId) loadPeriodBooks(eraId, box);
+    }catch(err){ fail(err.message); }
     finally{ submit.disabled = false; }
   };
   wrap.append(grid, submit, status);
@@ -484,8 +535,8 @@ function renderContext(){
   if (eraId){
     const item = findItem(eraId);
     if (item){
-      const c = el("span", "chip " + (item.tradition === "shia" ? "shia" : item.start >= 1258 || item.id.match(/dyn/) ? "" : "")); 
-      c.className = "chip " + (item.tradition === "shia" ? "shia" : (DATA.dynasties.includes(item) ? "dyn" : ""));
+      const isDyn = DATA.dynasties.includes(item);
+      const c = el("span", "chip " + (item.tradition === "shia" ? "shia" : isDyn ? "dyn" : ""));
       c.append(document.createTextNode(`${t("eraChip")}: ${txt(item.name)}`));
       const x = el("button", "", "×"); x.type = "button";
       x.onclick = () => { eraId = null; showDates = false; $("detail").classList.remove("show"); renderTimeline(false); renderContext(); };
@@ -493,8 +544,7 @@ function renderContext(){
     }
   }
   if (focusTerm){
-    const c = el("span", "chip focus");
-    c.append(document.createTextNode(`${t("focusChip")}: ${focusLabel}`));
+    const c = el("span", "chip focus"); c.append(document.createTextNode(`${t("focusChip")}: ${focusLabel}`));
     const x = el("button", "", "×"); x.type = "button";
     x.onclick = () => { focusTerm = ""; focusLabel = ""; renderContext(); };
     c.append(x); box.append(c);
@@ -502,8 +552,7 @@ function renderContext(){
 }
 
 function bindUi(){
-  const vp = $("vp");
-  const step = () => vp.clientWidth * 0.6;
+  const vp=$("vp"), step = () => vp.clientWidth * 0.6;
   $("btnLeft").onclick = () => vp.scrollBy({ left: -step(), behavior: "smooth" });
   $("btnRight").onclick = () => vp.scrollBy({ left: step(), behavior: "smooth" });
   $("btnNow").onclick = () => vp.scrollTo({ left: 0, behavior: "smooth" });
@@ -517,10 +566,254 @@ function bindUi(){
   window.addEventListener("mousemove", e => { if (down) vp.scrollLeft = sl - (e.pageX - sx); });
   $("langBtn").onclick = () => { lang = lang === "en" ? "ar" : "en"; applyLang(); };
   $("ask").addEventListener("click", ask);
-  $("question").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); ask(); } });
+  $("question").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ask(); } });
+  $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
+  $("playBtn").onclick = togglePlay;
+  $("mapToggle").onclick = () => setMapVisible(!mapVisible);
 }
 
 function zoomTo(z){ zoom = Math.min(10, Math.max(0.5, z)); renderTimeline(false); }
+
+// ---------- caliph profiles (CV cards) ----------
+async function loadCaliphList(){
+  try{
+    const list = await fetch("/api/caliphs").then(r => r.json());
+    const sel = $("caliphSelect"); sel.replaceChildren();
+    sel.append(new Option(t("pickCaliph"), ""));
+    const groups = {};
+    list.forEach(c => {
+      const k = txt(c.dynasty_name);
+      if (!groups[k]){ groups[k] = el("optgroup"); groups[k].label = k; sel.append(groups[k]); }
+      const o = new Option(`${txt(c.name)} (${c.reign_text})`, c.key);
+      groups[k].append(o);
+    });
+    sel.onchange = () => { if (sel.value) openProfile(sel.value); };
+    $("secCal").textContent = t("caliphsList");
+  }catch(e){}
+}
+
+async function openProfile(key){
+  const p = await fetch(`/api/caliph?key=${encodeURIComponent(key)}`).then(r => r.json());
+  if (p.error) return;
+  const box = $("person");
+  box.replaceChildren(); box.classList.remove("hidden");
+  box.append(el("div", "meta", `${t("cvTag")} · ${txt(p.dynasty_name)}`));
+  box.append(el("h3", "", txt(p.name)));
+  const rows = el("div", "cvrows");
+  [[t("reign"), p.reign_text],
+   [t("death"), p.death ? `${p.death} ${t("ceLabel")}` : t("unverified")],
+   [t("capital"), p.capital || t("unverified")]].forEach(([k, v]) => {
+    const r = el("div", "cvrow"); r.append(el("span", "k", k), el("span", "v", v)); rows.append(r);
+  });
+  box.append(rows);
+  if (p.summary && p.summary.en) box.append(el("p", "", txt(p.summary)));
+  box.append(el("div", "meta", t("draftNote")));
+  const ev = p.evidence;
+  box.append(el("div", "sec", `${t("evidence")}: ${ev.total} ${t("mentions")} · ${ev.books.length} ${t("books")}`));
+  if (ev.books.length){
+    const ul = el("ul", "books");
+    ev.books.forEach(b => ul.append(el("li", "", `${b.title}: ${b.mentions}`)));
+    box.append(ul);
+  }
+  ev.top.forEach(h => {
+    const d = el("div", "source");
+    d.append(el("div", "meta", `${h.book} · ${h.id} · ${h.count}×`));
+    const body = el("p", "", h.snippet); body.dir = "auto";
+    d.append(body); box.append(d);
+  });
+  const cvb = el("button", "btn", "Full CV ⤢"); cvb.type = "button";
+  cvb.onclick = () => openFullCV(p);
+  box.append(cvb);
+  const f = el("button", "btn", t("focusCaliph")); f.type = "button";
+  f.onclick = () => setFocus(p.key, txt(p.name));
+  box.append(f);
+}
+
+// ---------- full CV (large view) ----------
+function openFullCV(p){
+  const ov = el("div", "cvover");
+  ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
+  const box = el("div", "cvbox");
+  const close = el("button", "cvclose", "✕ " + t("close")); close.type = "button";
+  close.onclick = () => ov.remove();
+  box.append(close);
+  box.append(el("h2", "", txt(p.name)));
+  box.append(el("div", "sub", `${txt(p.dynasty_name)} · ${p.reign_text}`));
+
+  const cv = p.cv;
+  if (!cv){
+    box.append(el("p", "", "A full CV has not been written for this caliph yet. The summary and the library evidence are shown in the card."));
+  } else {
+    const facts = [
+      ["Full name", cv.full_name], ["Kunya", cv.kunya], ["Laqab", cv.laqab || "—"], ["Tribe", cv.tribe],
+      ["Born", cv.birth], ["Died", cv.death], ["Buried", cv.burial], ["Reign", p.reign_text],
+      ["Capital", p.capital || "—"], ["Predecessor", cv.predecessor], ["Successor", cv.successor], ["Selection", cv.selection],
+    ];
+    const grid = el("div", "cvgrid");
+    facts.forEach(([k, v]) => {
+      if (!v) return;
+      const f = el("div", "cvfact"); f.append(el("div", "k", k), el("div", "v", v)); grid.append(f);
+    });
+    box.append(grid);
+
+    if (cv.events && cv.events.length){
+      box.append(el("h3", "", "Key events"));
+      const ul = el("ul", "cvtl");
+      cv.events.forEach(ev => { const li = el("li"); li.append(el("b", "", `${ev.y}`), el("span", "", ev.en)); ul.append(li); });
+      box.append(ul);
+    }
+    if (cv.wives && cv.wives.length || cv.children && cv.children.length){
+      box.append(el("h3", "", "Family"));
+      if (cv.wives && cv.wives.length){ box.append(el("div", "", "Wives:")); const u = el("ul"); cv.wives.forEach(w => u.append(el("li", "", w))); box.append(u); }
+      if (cv.children && cv.children.length){ box.append(el("div", "", "Children:")); const u = el("ul"); cv.children.forEach(w => u.append(el("li", "", w))); box.append(u); }
+    }
+    if (cv.administration && cv.administration.length){
+      box.append(el("h3", "", "Administration and government"));
+      const u = el("ul"); cv.administration.forEach(a => u.append(el("li", "", a))); box.append(u);
+    }
+    if (cv.legacy){
+      box.append(el("h3", "", "Legacy and reputation"));
+      box.append(el("p", "", cv.legacy));
+    }
+    if (cv.sources){
+      box.append(el("h3", "", "Sources and checking"));
+      box.append(el("p", "", cv.sources));
+    }
+  }
+
+  if (p.summary && p.summary.en) box.append(el("p", "", txt(p.summary)));
+
+  const ev = p.evidence;
+  if (ev){
+    box.append(el("h3", "", `${t("evidence")}: ${ev.total} ${t("mentions")}`));
+    if (ev.books.length){ const u = el("ul"); ev.books.forEach(b => u.append(el("li", "", `${b.title}: ${b.mentions}`))); box.append(u); }
+    ev.top.forEach(h => {
+      const d = el("div", "source");
+      d.append(el("div", "meta", `${h.book} · ${h.id} · ${h.count}×`));
+      const body = el("p", "", h.snippet); body.dir = "auto"; d.append(body); box.append(d);
+    });
+  }
+  box.append(el("div", "cvdraft", "Draft. Verify the dates and claims against the references before publishing."));
+  ov.append(box);
+  document.body.append(ov);
+}
+
+// ---------- map visibility ----------
+function setMapVisible(v){
+  mapVisible = v;
+  $("mapcard").classList.toggle("off", !v);
+  $("mapToggle").textContent = v ? t("hideMap") : t("showMap");
+  placeDetail();
+  if (v){ syncMap(); if (mapObj) setTimeout(() => mapObj.invalidateSize(), 60); }
+}
+// the empire detail sits on the map when the map is shown, under the timeline when it is hidden
+function placeDetail(){
+  const d = $("detail");
+  (mapVisible ? $("mapwrap") : $("detailSlot")).append(d);
+  if (mapObj && mapVisible) setTimeout(() => mapObj.invalidateSize(), 60);
+}
+
+// ---------- map ----------
+const MAP_COLORS = ["#1f7a57","#3b6ea8","#8e24aa","#bf8f00","#c62828","#00838f","#6d4c41","#ef6c00","#4527a0","#2e7d32","#ad1457","#0277bd"];
+const colorFor = f => { const k = (f.properties && (f.properties.SUBJECTO || f.properties.NAME)) || "x"; let h=0; for (const c of k) h = (h*31 + c.charCodeAt(0)) >>> 0; return MAP_COLORS[h % MAP_COLORS.length]; };
+
+async function initMap(){
+  try{ EMP = await fetch("/api/empires").then(r=>r.json()); }catch(e){ $("snapNote").textContent = t("noMap"); return; }
+  if (typeof L === "undefined"){ $("snapNote").textContent = t("noMap"); return; }
+  mapObj = L.map("map", { worldCopyJump: true, minZoom: 2 }).setView([30, 45], 3);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+    maxZoom: 8, attribution: "© OpenStreetMap, © CARTO", subdomains: "abcd"
+  }).addTo(mapObj);
+  mapLayer = L.layerGroup().addTo(mapObj);
+  syncMap();
+}
+
+function setYear(y){
+  mapYear = Math.max(200, Math.min(NOW, Math.round(y)));
+  syncMap();
+  if (DATA) renderTimeline(false);
+}
+
+function syncMap(){
+  if (!EMP) return;
+  $("yearSlider").value = mapYear;
+  $("yearLabel").textContent = `${mapYear} ${lang === "ar" ? "م" : "CE"}`;
+  $("playBtn").textContent = playTimer ? t("pause") : t("play");
+  $("secActive").textContent = t("activeTitle");
+  $("secAll").textContent = t("allTitle");
+  renderMap();
+}
+
+async function loadSnapshot(year){
+  try{
+    const j = await fetch(`/api/map?year=${year}`).then(r => r.json());
+    return j.available ? j : null;
+  }catch(e){ return null; }
+}
+
+async function renderMap(){
+  if (!mapObj || !EMP) return;
+  const year = mapYear;
+  const snap = await loadSnapshot(year);
+  if (year !== mapYear) return;
+  mapLayer.clearLayers();
+
+  if (snap){
+    L.geoJSON(snap.geojson, {
+      style: f => ({ color: colorFor(f), weight: 1, fillColor: colorFor(f), fillOpacity: 0.32 }),
+      onEachFeature: (f, layer) => { const n = f.properties && (f.properties.NAME || f.properties.SUBJECTO); if (n) layer.bindTooltip(n); }
+    }).addTo(mapLayer);
+    $("snapNote").textContent = t("snapOn").replace("{y}", snap.snapshot_year);
+  } else {
+    $("snapNote").textContent = t("snapOff");
+    for (const e of empActive(year)){
+      if (!e.geometry) continue;
+      L.geoJSON({ type:"Feature", properties:{}, geometry: e.geometry }, {
+        style: { color: e.color, weight: 1.5, fillColor: e.color, fillOpacity: 0.28 }
+      }).bindTooltip(`${empName(e)} (${e.start}–${e.end})`).on("click", () => pickEmpire(e)).addTo(mapLayer);
+    }
+  }
+
+  const active = empActive(year);
+  for (const e of EMP.empires){
+    const on = active.includes(e);
+    L.circleMarker([e.capital.lat, e.capital.lon], {
+      radius: on ? 6 : 4, color: "#fff", weight: 1.5, fillColor: e.color, fillOpacity: on ? 1 : 0.4
+    }).bindTooltip(`${empName(e)} · ${t("cap")}: ${txt(e.capital.name)}`).on("click", () => pickEmpire(e)).addTo(mapLayer);
+  }
+  renderLists(active);
+}
+
+function renderLists(active){
+  const a = $("activeList"), all = $("allList");
+  a.replaceChildren(); all.replaceChildren();
+  if (!active.length) a.append(el("div", "notice", t("mapNone")));
+  active.forEach(e => a.append(empChip(e, false, true)));
+  EMP.empires.forEach(e => all.append(empChip(e, true, active.includes(e))));
+}
+
+function empChip(e, withDates, on){
+  const b = el("button", "emp" + (on ? " on" : "")); b.type = "button";
+  const dot = el("i"); dot.style.background = e.color;
+  b.append(dot, document.createTextNode(empName(e) + (withDates ? ` (${e.start}–${e.end})` : "")));
+  b.onclick = () => pickEmpire(e);
+  return b;
+}
+
+function pickEmpire(e){
+  if (findItem(e.id)) selectEra(e.id);
+  else setYear(Math.round((e.start + e.end) / 2));
+  if (mapObj) mapObj.flyTo([e.capital.lat, e.capital.lon], 4);
+}
+
+function togglePlay(){
+  if (playTimer){ clearInterval(playTimer); playTimer = null; syncMap(); return; }
+  playTimer = setInterval(() => {
+    if (mapYear >= NOW){ clearInterval(playTimer); playTimer = null; syncMap(); return; }
+    setYear(mapYear + 4);
+  }, 120);
+  syncMap();
+}
 
 // ---------- ask ----------
 const selectedCategories = () => [...document.querySelectorAll(".cat:checked")].map(c => c.value);
@@ -530,6 +823,7 @@ async function ask(){
   if (!question) return;
   $("answer").classList.add("hidden"); $("notice").classList.add("hidden");
   $("terms").classList.add("hidden"); $("sources").replaceChildren();
+  $("person").replaceChildren(); $("person").classList.add("hidden");
   try{
     const res = await fetch("/api/ask", { method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({ question, lang: $("lang").value, era: eraId, focus: focusTerm, categories: selectedCategories() }) });
@@ -537,12 +831,35 @@ async function ask(){
     if (!res.ok) throw new Error(data.error || "Request failed");
     renderResult(data);
   }catch(err){
-    const box = $("answer"); box.textContent = "Error: " + err.message; box.className = "answer card error"; box.classList.remove("hidden");
+    const box = $("answer"); box.textContent = "Error: " + err.message; box.className = "answer error"; box.classList.remove("hidden");
+  }
+}
+
+function renderPerson(p){
+  const box = $("person"); box.replaceChildren();
+  if (!p){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.append(el("h3", "", `${txt(p.name)} — ${t("personTitle")}`));
+  box.append(el("div", "meta", `${p.total} ${t("mentions")} · ${p.books.length} ${t("books")} · ${p.sayings} ${t("sayings")}`));
+  if (p.books.length){
+    const ul = el("ul");
+    p.books.forEach(b => ul.append(el("li", "", `${b.title}: ${b.mentions} ${t("mentions")}` + (b.sayings ? ` (${b.sayings} ${t("sayings")})` : ""))));
+    box.append(ul);
+  }
+  if (p.top.length){
+    box.append(el("div", "sec", t("topHadith")));
+    p.top.forEach(h => {
+      const d = el("div", "source");
+      d.append(el("div", "meta", `${h.book} · ${h.id} · ${h.count}×`));
+      const body = el("p", "", h.snippet); body.dir = "auto";
+      d.append(body); box.append(d);
+    });
   }
 }
 
 function renderResult(data){
-  const box = $("answer"); box.className = "answer card";
+  renderPerson(data.person);
+  const box = $("answer"); box.className = "answer";
   box.textContent = data.answer; box.classList.remove("hidden");
   if (data.search_terms && data.search_terms.length){
     $("terms").textContent = `${t("searched")}: ` + data.search_terms.join(", "); $("terms").classList.remove("hidden");
@@ -558,12 +875,12 @@ function renderResult(data){
 function renderSources(sources){
   const box = $("sources");
   for (const s of sources){
-    const card = el("div", "source card");
+    const card = el("div", "source");
     const title = el("h3", "", s.title); title.dir = "auto";
     const meta = el("div", "meta", `${s.author||"-"} · ${s.tradition} · ${s.kind||"-"} · ${s.lang} · ${t("verified")}: ${s.verified} · ${t("match")} ${s.score}`);
     const body = el("p", "", s.text); body.dir = "auto";
-    const cite = el("div", "cite", `[${s.id}] ${s.source}`);
-    card.append(title, meta, body, cite); box.append(card);
+    card.append(title, meta, body, el("div", "cite", `[${s.id}] ${s.source}`));
+    box.append(card);
   }
 }
 
